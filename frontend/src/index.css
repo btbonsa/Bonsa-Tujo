@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,300;0,600;0,700;1,300;1,600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+/* ── Design tokens: Dark mode (default) ──────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --c-bg:         #06060c;
+  --c-bg-raw:     6, 6, 12;
+  --c-surface:    #0d0d1a;
+  --c-surface-2:  #13131f;
+  --c-border:     rgba(255,255,255,0.07);
+  --c-text:       #e8e8f0;
+  --c-muted:      #6b7280;
+  --c-violet:     #7c3aed;
+  --c-cyan:       #06b6d4;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'Instrument Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+/* ── Light mode ──────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --c-bg:         #f8f8fc;
+  --c-bg-raw:     248, 248, 252;
+  --c-surface:    #ffffff;
+  --c-surface-2:  #f0f0f7;
+  --c-border:     rgba(0,0,0,0.08);
+  --c-text:       #0f0f1a;
+  --c-muted:      #6b7280;
+  --c-violet:     #6d28d9;
+  --c-cyan:       #0891b2;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar { display: none; }
+
+body {
+  margin: 0;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ── Animations ─────────────────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.animate-float     { animation: float    6s ease-in-out infinite; }
+.animate-slide-up  { animation: slide-up 0.65s ease forwards; }
+
+/* ── Layout helpers ─────────────────────────────────────────────────────── */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* ── Responsive breakpoints ─────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .hero-grid           { grid-template-columns: 1fr; }
+  .hero-photo          { display: none !important; }
+  .project-grid        { grid-template-columns: 1fr 1fr !important; }
+  .video-grid          { grid-template-columns: 1fr !important; }
+  .services-grid       { grid-template-columns: 1fr 1fr !important; }
+  .creds-grid          { grid-template-columns: 1fr !important; }
+  .contact-grid        { grid-template-columns: 1fr !important; }
+  .nav-desktop         { display: none !important; }
+  .nav-mobile          { display: flex !important; }
+}
+
+@media (min-width: 961px) {
+  .nav-mobile { display: none !important; }
+}
+
+@media (max-width: 600px) {
+  .project-grid  { grid-template-columns: 1fr !important; }
+  .services-grid { grid-template-columns: 1fr !important; }
+}
