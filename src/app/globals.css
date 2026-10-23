@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #343a40;
+  --accent: #695aa6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Baloo Paaji 2", sans-serif;
+}
+
+::selection {
+  background: #695aa6;
+  color: #ffffff;
+}
+
+.hero-video-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-background-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 1.8s ease-in-out;
+}
+
+.hero-background-video.is-visible {
+  opacity: 1;
+}
+
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(245, 243, 250, 0.3), rgba(245, 243, 250, 0.18) 55%, rgba(255, 255, 255, 0.16));
+}
+
+.hero-light {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(30px);
+  will-change: transform, opacity;
+  animation: hero-light-drift 18s ease-in-out infinite alternate;
+}
+
+.hero-light--lavender {
+  top: 4%;
+  left: -10rem;
+  width: min(45vw, 34rem);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(105, 90, 166, 0.16) 0%, rgba(105, 90, 166, 0.05) 43%, transparent 72%);
+}
+
+.hero-light--warm {
+  right: -12rem;
+  bottom: -15rem;
+  width: min(55vw, 42rem);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(255, 224, 181, 0.24) 0%, rgba(255, 236, 211, 0.1) 42%, transparent 72%);
+  animation-delay: -7s;
+}
+
+.hero-light--pearl {
+  top: 12%;
+  right: 10%;
+  width: min(30vw, 24rem);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.2) 46%, transparent 74%);
+  animation-duration: 22s;
+  animation-delay: -11s;
+}
+
+.hero-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-sparkle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff9ee;
+  box-shadow: 0 0 10px 3px rgba(255, 236, 207, 0.48), 0 0 24px 7px rgba(255, 255, 255, 0.24);
+  opacity: 0;
+  animation: hero-sparkle-float 7s ease-in-out infinite;
+}
+
+.hero-sparkle--one { top: 25%; left: 19%; animation-delay: -1s; }
+.hero-sparkle--two { top: 36%; right: 23%; width: 4px; height: 4px; animation-delay: -4s; }
+.hero-sparkle--three { bottom: 27%; left: 31%; width: 3px; height: 3px; animation-delay: -6s; }
+.hero-sparkle--four { right: 34%; bottom: 19%; width: 4px; height: 4px; animation-delay: -2.5s; }
+
+@keyframes hero-light-drift {
+  0% { transform: translate3d(-2%, -1%, 0) scale(0.96); opacity: 0.72; }
+  100% { transform: translate3d(3%, 2%, 0) scale(1.06); opacity: 1; }
+}
+
+@keyframes hero-sparkle-float {
+  0%, 100% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.7); }
+  35%, 65% { opacity: 0.72; }
+  50% { transform: translate3d(8px, -16px, 0) scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-light,
+  .hero-sparkle {
+    animation: none;
+  }
+
+  .hero-light { opacity: 0.8; }
+  .hero-sparkle { opacity: 0.24; }
+}
