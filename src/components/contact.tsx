@@ -26,22 +26,19 @@ export default function Contacts() {
   }
 
   return (
-    <section id="contacts" className="scroll-mt-24 border-t border-foreground-200 bg-background px-5 py-16 sm:px-8 sm:py-24">
-      <div className="mx-auto max-w-3xl">
-        <div className="mb-9 text-center sm:mb-12">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-800">
-            How can we communicate?
-          </p>
+    <section id="contacts" className="scroll-mt-24 bg-background px-5 sm:px-8 py-20 ">
+      <div className="mx-auto max-w-4xl">
+        <div className="mb-9 text-left sm:mb-12">
+
           <h2 className="mt-2 text-4xl font-bold text-foreground sm:text-5xl">
             Contact Me
           </h2>
-          <div aria-hidden="true" className="mx-auto mt-5 h-1 w-14 rounded-full bg-accent" />
-          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-foreground-400">
+          <p className="mt-4 max-w-xl text-base leading-7 text-foreground-400">
             Have a question or want to work together? Send me a message.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="rounded-2xl border border-foreground-200 bg-background-600 p-5 shadow-sm sm:p-8">
+        <form onSubmit={handleSubmit} className="max-w-3xl rounded-2xl border border-foreground-200 bg-background-600 p-5 shadow-sm sm:p-8">
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
             <label className="block text-sm font-semibold text-foreground-300">
               Your name

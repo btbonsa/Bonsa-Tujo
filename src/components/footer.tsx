@@ -10,12 +10,10 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-foreground-200 bg-background-600 px-5 py-8 sm:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
+    <footer className="border-foreground-200 bg-background-600 px-5 py-8 sm:px-8">
+      <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
         <div>
-          <p className="text-lg font-bold text-foreground">
-            Bonsa<span className="bg-gradient-to-r from-accent-600 via-accent to-accent-600 bg-clip-text text-transparent">.</span>
-          </p>
+
           <p className="mt-1 text-sm text-foreground-300">
             © <Suspense fallback="2026"><CurrentYear /></Suspense> Bonsa Tujo. All rights reserved.
           </p>

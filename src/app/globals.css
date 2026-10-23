@@ -1,14 +1,63 @@
-@import url('https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@400..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
   --background: #ffffff;
-  --foreground: #343a40;
-  --accent: #695aa6;
+  --background-rgb: 255 255 255;
+  --surface: #ffffff;
+  --surface-rgb: 255 255 255;
+  --surface-muted: #f5f5f5;
+  --surface-muted-rgb: 245 245 245;
+  --surface-raised: #eeeeee;
+  --surface-raised-rgb: 238 238 238;
+  --foreground: #171717;
+  --foreground-rgb: 23 23 23;
+  --foreground-muted: #5c5c5c;
+  --foreground-muted-rgb: 92 92 92;
+  --foreground-subtle: #767676;
+  --foreground-subtle-rgb: 118 118 118;
+  --border: rgba(0, 0, 0, 0.12);
+  --accent: #111111;
+  --accent-rgb: 17 17 17;
+  --selection-background: #111111;
+  --selection-foreground: #ffffff;
+}
+
+.theme-toggle-icon--light {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle-icon--dark {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle-icon--light {
+  display: block;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101116;
+  --background-rgb: 16 17 22;
+  --surface: #181a22;
+  --surface-rgb: 24 26 34;
+  --surface-muted: #13151c;
+  --surface-muted-rgb: 19 21 28;
+  --surface-raised: #222530;
+  --surface-raised-rgb: 34 37 48;
+  --foreground: #f4f3f8;
+  --foreground-rgb: 244 243 248;
+  --foreground-muted: #c0bfca;
+  --foreground-muted-rgb: 192 191 202;
+  --foreground-subtle: #a09eac;
+  --foreground-subtle-rgb: 160 158 172;
+  --border: rgba(255, 255, 255, 0.12);
+  --accent: #4CAF50;
+  --accent-rgb: 0 245 120;
+  --selection-background: #4CAF50;
+  --selection-foreground: #17121f;
 }
 
 html {
@@ -18,13 +67,57 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Baloo Paaji 2", sans-serif;
+  transition: background-color 220ms ease, color 220ms ease;
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
 ::selection {
-  background: #695aa6;
-  color: #ffffff;
+  background: var(--selection-background);
+  color: var(--selection-foreground);
 }
+
+:root:not([data-theme="dark"]) .blog-card:hover,
+:root:not([data-theme="dark"]) .project-card:hover > div,
+:root:not([data-theme="dark"]) .testimonial-card:hover {
+  border-color: #000000;
+}
+
+[data-theme="dark"] .hero-video-overlay {
+  background: linear-gradient(115deg, rgba(12, 13, 19, 0.78), rgba(12, 13, 19, 0.48) 55%, rgba(12, 13, 19, 0.38));
+}
+
+[data-theme="dark"] .hero-light--lavender {
+  background: radial-gradient(circle, rgba(158, 124, 255, 0.28) 0%, rgba(158, 124, 255, 0.08) 43%, transparent 72%);
+}
+
+[data-theme="dark"] .hero-light--warm {
+  background: radial-gradient(circle, rgba(255, 174, 120, 0.2) 0%, rgba(255, 174, 120, 0.06) 42%, transparent 72%);
+}
+
+@keyframes hero-word-walk-in {
+  0% { opacity: 0; transform: translate3d(var(--walk-offset), 0.24em, 0) rotate(var(--walk-tilt)); }
+  68% { opacity: 1; transform: translate3d(0, -0.08em, 0) rotate(0); }
+  84% { transform: translate3d(0, 0.035em, 0) rotate(0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); }
+}
+
+.hero-greeting,
+.hero-word,
+.hero-role-word,
+.hero-cta {
+  animation: hero-word-walk-in 720ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+}
+
+.hero-greeting { --walk-offset: -1.2em; --walk-tilt: -5deg; animation-delay: 80ms; }
+.hero-word { display: inline-block; white-space: nowrap; }
+.hero-word--lead { --walk-offset: -1em; --walk-tilt: -4deg; animation-delay: 260ms; }
+.hero-word--bonsa { --walk-offset: -0.8em; --walk-tilt: 4deg; animation-delay: 460ms; }
+.hero-word--tujo { --walk-offset: 0.9em; --walk-tilt: 5deg; animation-delay: 660ms; }
+.hero-role-word { display: inline-block; white-space: nowrap; }
+.hero-role-word--software { --walk-offset: -0.5em; --walk-tilt: -2deg; animation-delay: 860ms; }
+.hero-role-word--developer { --walk-offset: 0.5em; --walk-tilt: 2deg; animation-delay: 1.05s; }
+.hero-cta { --walk-offset: 0; --walk-tilt: 0deg; animation-delay: 1.3s; }
 
 .hero-video-stack {
   position: absolute;
@@ -55,7 +148,7 @@ body {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(115deg, rgba(245, 243, 250, 0.3), rgba(245, 243, 250, 0.18) 55%, rgba(255, 255, 255, 0.16));
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.18) 55%, rgba(255, 255, 255, 0.16));
 }
 
 .hero-light {
@@ -73,7 +166,7 @@ body {
   left: -10rem;
   width: min(45vw, 34rem);
   aspect-ratio: 1;
-  background: radial-gradient(circle, rgba(105, 90, 166, 0.16) 0%, rgba(105, 90, 166, 0.05) 43%, transparent 72%);
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.04) 43%, transparent 72%);
 }
 
 .hero-light--warm {
@@ -81,7 +174,7 @@ body {
   bottom: -15rem;
   width: min(55vw, 42rem);
   aspect-ratio: 1;
-  background: radial-gradient(circle, rgba(255, 224, 181, 0.24) 0%, rgba(255, 236, 211, 0.1) 42%, transparent 72%);
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.04) 42%, transparent 72%);
   animation-delay: -7s;
 }
 
@@ -108,8 +201,8 @@ body {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #fff9ee;
-  box-shadow: 0 0 10px 3px rgba(255, 236, 207, 0.48), 0 0 24px 7px rgba(255, 255, 255, 0.24);
+  background: #ffffff;
+  box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.48), 0 0 24px 7px rgba(255, 255, 255, 0.24);
   opacity: 0;
   animation: hero-sparkle-float 7s ease-in-out infinite;
 }
@@ -132,7 +225,11 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-light,
-  .hero-sparkle {
+  .hero-sparkle,
+  .hero-greeting,
+  .hero-word,
+  .hero-role-word,
+  .hero-cta {
     animation: none;
   }
 

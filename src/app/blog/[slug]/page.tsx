@@ -18,30 +18,30 @@ export default async function BlogPage({ params }: BlogPageProps) {
   if (!post) notFound()
 
   return (
-    <main className="min-h-screen bg-[#faf9fc] px-5 py-8 text-[#343a40] sm:px-8 sm:py-12">
+    <main className="min-h-screen bg-background px-5 py-8 text-foreground sm:px-8 sm:py-12">
       <article className="mx-auto max-w-4xl">
         <Link
           href="/#blog"
-          className="group inline-flex items-center gap-2 rounded-full border border-[#e9e7ef] bg-[#ffffff] px-4 py-2.5 text-sm font-medium text-[#695aa6] shadow-sm transition hover:-translate-x-1 hover:border-[#695aa6]/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#695aa6]"
+          className="group inline-flex items-center gap-2 rounded-full border border-foreground-200 bg-background px-4 py-2.5 text-sm font-medium text-accent shadow-sm transition hover:-translate-x-1 hover:border-accent/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <span aria-hidden="true">←</span> Back to posts
         </Link>
 
         <header className="pb-8 pt-10 sm:pb-10 sm:pt-16">
-          <span className="inline-flex rounded-full bg-[#695aa6]/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#695aa6]">
+          <span className="inline-flex rounded-full bg-accent/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
             {post.category}
           </span>
-          <h1 className="mt-5 max-w-4xl text-4xl font-light leading-tight tracking-tight text-[#282532] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 max-w-4xl text-4xl font-light leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             {post.title}
-            <span className="text-[#695aa6]">.</span>
+            <span className="text-accent">.</span>
           </h1>
-          <p className="mt-5 text-sm text-[#9690a2]">By Bonsa Tujo</p>
-          <p className="mt-4 max-w-3xl text-base leading-8 text-[#777481] sm:text-lg">
+          <p className="mt-5 text-sm text-foreground-400">By Bonsa Tujo</p>
+          <p className="mt-4 max-w-3xl text-base leading-8 text-foreground-400 sm:text-lg">
             {post.excerpt}
           </p>
         </header>
 
-        <div className="overflow-hidden rounded-2xl border border-[#e9e7ef] bg-[#eeebf5] shadow-[0_20px_70px_-30px_rgba(105,90,166,0.18)] sm:rounded-3xl">
+        <div className="overflow-hidden rounded-2xl border border-foreground-200 bg-background-500 shadow-[0_20px_70px_-30px_rgba(0,0,0,0.18)] sm:rounded-3xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={post.cover}
@@ -53,13 +53,13 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
         <div className="mx-auto max-w-3xl space-y-6 py-10 sm:py-14">
           {post.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="text-base leading-8 text-[#5f5a6b] sm:text-lg sm:leading-9">
+            <p key={paragraph} className="text-base leading-8 text-foreground-400 sm:text-lg sm:leading-9">
               {paragraph}
             </p>
           ))}
           <Link
             href="/#blog"
-            className="inline-flex items-center gap-2 pt-3 text-sm font-semibold text-[#695aa6] transition hover:gap-3 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#695aa6]"
+            className="inline-flex items-center gap-2 pt-3 text-sm font-semibold text-accent transition hover:gap-3 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <span aria-hidden="true">←</span> More posts
           </Link>

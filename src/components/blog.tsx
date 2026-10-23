@@ -4,19 +4,18 @@ import { blogPosts } from "../data/blogs"
 export default function Blog() {
   return (
     <section id="blog" className="scroll-mt-24 bg-background-500 px-5 py-20 sm:px-8 sm:py-28">
-      <div className="mx-auto max-w-6xl">
-        <header className="mb-12 text-center sm:mb-16">
-          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-accent/15 bg-background-600 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+      <div className="mx-auto max-w-4xl">
+        <header className="mb-12 text-left sm:mb-16">
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-green-500 bg-background-600 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
+            <span className="h-1.2 w-1.2 rounded-full bg-white" />
             Recent posts
           </span>
           <h2 className="mt-2 text-4xl font-light tracking-tight text-foreground sm:text-5xl">
             Notes from <span className="font-semibold">the process.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-foreground-400 sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-7 text-foreground-400 sm:text-base">
             Thoughts on design, development, and making useful things for the web.
           </p>
-          <div aria-hidden="true" className="mx-auto mt-6 h-1 w-12 rounded-full bg-accent" />
         </header>
 
         {blogPosts.length > 0 ? (
@@ -24,7 +23,7 @@ export default function Blog() {
             {blogPosts.map((post) => (
             <article
               key={post.slug}
-              className="group overflow-hidden rounded-2xl border border-foreground-200 bg-background-600 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-lg hover:shadow-accent/[0.08]"
+              className="blog-card group overflow-hidden rounded-2xl border border-foreground-200 bg-background-600 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-lg hover:shadow-accent/[0.08]"
             >
               <div className="flex flex-col sm:flex-row">
                 <Link
@@ -48,7 +47,7 @@ export default function Blog() {
                     <span aria-hidden="true" className="h-1 w-1 rounded-full bg-foreground-200" />
                     <span>{post.category}</span>
                   </div>
-                  <h3 className="mt-3 text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-2xl">
+                  <h3 className="mt-3 text-xl font-semibold tracking-tight text-foreground transition-colors sm:text-2xl">
                     <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                   </h3>
                   <p className="mt-3 text-sm leading-7 text-foreground-400 sm:text-base">
