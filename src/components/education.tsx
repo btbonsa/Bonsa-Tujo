@@ -6,21 +6,22 @@ export default function Education() {
     <section id="education" className="scroll-mt-24 bg-background-500 px-5 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-4xl items-start">
         <header className="mb-12 text-left sm:mb-14">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-green-500 bg-background-600 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
+            <span className="h-1.2 w-1.2 rounded-full bg-white" />
             Academic background
-          </p>
-          <h2 className="mt-2 text-4xl font-bold text-foreground sm:text-5xl">
-            Education
-          </h2>
+          </span>
+
         </header>
 
         {education.length > 0 ? (
-          <ol className="max-w-3xl border-l border-dashed border-accent/35 items-start">
+          <ol className="max-w-3xl border-l border-dashed border-green-500 items-start">
             {education.map((record) => (
               <li key={`${record.institution}-${record.qualification}-${record.period}`} className="relative pb-8 pl-8 last:pb-0">
                 <span aria-hidden="true" className="absolute -left-[9px] top-1 flex h-4 w-4 items-start justify-center rounded-full border-2 border-accent bg-background" />
                 <article className="rounded border border-foreground-200 bg-background p-5 sm:p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{record.period}</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-foreground">
+                    {record.period}
+                  </p>
                   <h3 className="mt-2 text-xl font-semibold text-foreground">{record.qualification}</h3>
                   <p className="mt-1 text-base font-medium text-foreground-400">{record.field} · {record.institution}</p>
                   {record.description && <p className="mt-3 text-sm leading-6 text-foreground-400">{record.description}</p>}

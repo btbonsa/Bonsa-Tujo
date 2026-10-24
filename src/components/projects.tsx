@@ -26,8 +26,8 @@ export default function Projects() {
       <div className="mx-auto max-w-4xl">
         {/* Section heading */}
         <div className="mb-12 flex flex-col items-start text-left sm:mb-16">
-          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-green-500 bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+          <span className="selected-work-badge mb-3 inline-flex items-center gap-2 rounded-full border border-green-500 bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
+            <span className="h-1.2 w-1.2 rounded-full bg-white" />
             My selected work
           </span>
 
@@ -112,7 +112,7 @@ export default function Projects() {
                   Math.min(count + PROJECTS_PER_PAGE, filteredProjects.length),
                 )
               }
-              className="inline-flex items-center gap-2 rounded-full border border-green-500 bg-background-600 px-6 py-3 text-sm font-semibold text-accent shadow-sm transition hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-background hover:shadow-lg hover:shadow-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              className="more-projects-button inline-flex items-center gap-2 rounded-full border border-black bg-background-600 px-6 py-3 text-sm font-semibold text-accent shadow-sm transition hover:-translate-y-0.5 hover:bg-button hover:text-background hover:shadow-lg hover:shadow-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               More projects
               <span aria-hidden="true">↓</span>

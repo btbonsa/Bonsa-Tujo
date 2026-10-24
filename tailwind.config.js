@@ -6,6 +6,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        button: 'var(--button)',
         background: {
           DEFAULT: 'rgb(var(--background-rgb) / <alpha-value>)',
           50: 'rgb(var(--surface-muted-rgb) / <alpha-value>)',

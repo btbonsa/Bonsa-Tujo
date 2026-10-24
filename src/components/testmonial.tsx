@@ -6,12 +6,11 @@ export default function Testmonial() {
     <section id="testimonial" className="scroll-mt-24 bg-background-600 px-5 pt-8 pb-16 sm:px-8 sm:pt-10 sm:pb-24">
       <div className="mx-auto max-w-4xl">
         <div className="mb-12 text-left sm:mb-16">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-800">
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-green-500 bg-background-600 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
+            <span className="h-1.2 w-1.2 rounded-full bg-white" />
             Kind words
-          </p>
-          <h2 className="mt-2 text-4xl font-bold text-foreground sm:text-5xl">
-            Testimonials
-          </h2>
+          </span>
+
         </div>
 
         {testimonials.length > 0 ? (
@@ -41,7 +40,7 @@ export default function Testmonial() {
                       {testimonial.quote}
                     </blockquote>
                     <div className="mt-4">
-                      <h3 className="text-lg font-extrabold text-accent">
+                      <h3 className="text-lg font-extrabold text-foreground">
                         {testimonial.name}
                       </h3>
                       <p className="mt-0.5 text-sm text-foreground-400">

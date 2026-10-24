@@ -29,10 +29,14 @@ export default function Contacts() {
     <section id="contacts" className="scroll-mt-24 bg-background px-5 sm:px-8 py-20 ">
       <div className="mx-auto max-w-4xl">
         <div className="mb-9 text-left sm:mb-12">
-
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-green-500 bg-background-600 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
+            <span className="h-1.2 w-1.2 rounded-full bg-white" />
+            Get in touch
+          </span>
           <h2 className="mt-2 text-4xl font-bold text-foreground sm:text-5xl">
             Contact Me
           </h2>
+
           <p className="mt-4 max-w-xl text-base leading-7 text-foreground-400">
             Have a question or want to work together? Send me a message.
           </p>
