@@ -58,7 +58,7 @@ export const projects: Project[] = [
     title: "ETN-AI-Assistant",
     description: " ETN AI Assistant is an AI-powered assistant designed to help users of the Ethiopian Talent Network access relevant information and receive intelligent support. It uses modern AI technologies and semantic search to understand user queries, retrieve relevant information, and provide context-aware responses. The project aims to make information discovery easier and enhance the overall user experience within the ETN platform.",
     demo: "https://student-portal-nine-delta.vercel.app/",
-    cover: "/assets/etn-ai.png",
+    cover: "https://res.cloudinary.com/dzqma6sfk/image/upload/v1792858469/Pasted_image_nqyhpa.png",
     repo: "https://student-portal-nine-delta.vercel.app/",
   },
   {
