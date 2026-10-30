@@ -14,6 +14,8 @@ type Portfolio = {
   links: {
     github: string;
     linkedin: string;
+    whatsapp: string;
+    telegram: string;
     email: string;
   };
   skills: SkillGroups;
@@ -27,8 +29,10 @@ export const portfolio: Portfolio = {
     "I develop modern web applications and thoughtful digital experiences, combining frontend engineering with reliable backend systems.",
 
   links: {
-    github: "",
-    linkedin: "",
+    github: "https://github.com/btbonsa",
+    linkedin: "https://www.linkedin.com/in/bonsa-tujo-640069347/",
+    whatsapp: "https://wa.me/251945198348",
+    telegram: "",
     email: "btbonsa@gmail.com",
   },
 

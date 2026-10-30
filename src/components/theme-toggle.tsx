@@ -8,7 +8,7 @@ export default function ThemeToggle() {
     document.documentElement.dataset.theme = next
 
     try {
-      localStorage.setItem("portfolio-theme", next)
+      localStorage.setItem("theme", next)
     } catch {
       // The theme still changes for this page view if storage is unavailable.
     }

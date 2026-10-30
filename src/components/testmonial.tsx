@@ -1,21 +1,33 @@
-import { testimonials } from "../data/testmonial"
+import { Quote } from "lucide-react"
+import { testimonials } from "../data/testimonials"
+import SectionHeading from "./section-heading"
 
+const publishedTestimonials = testimonials.filter(
+  ({ quote }) => quote.trim() && !/^lorem ipsum/i.test(quote.trim()),
+)
 
 export default function Testmonial() {
   return (
-    <section id="testimonial" className="scroll-mt-24 bg-background-600 px-5 pt-8 pb-16 sm:px-8 sm:pt-10 sm:pb-24">
+    <section
+      id="testimonial"
+      aria-labelledby="testimonial-heading"
+      className="scroll-mt-24 bg-background-600 px-5 py-20 sm:px-8 sm:py-28"
+    >
       <div className="mx-auto max-w-4xl">
-        <div className="mb-12 text-left sm:mb-16">
-          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-green-500 bg-background-600 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
-            <span className="h-1.2 w-1.2 rounded-full bg-white" />
-            Kind words
-          </span>
-
+        <div className="mb-12 sm:mb-16">
+          <SectionHeading
+            id="testimonial-heading"
+            eyebrow="Testimonials"
+            title="Trusted collaboration, meaningful results."
+          />
+          <p className="mt-4 max-w-2xl text-base leading-7 text-foreground-400 sm:text-lg">
+            A few words from the people and teams I&apos;ve had the chance to work with.
+          </p>
         </div>
 
-        {testimonials.length > 0 ? (
-          <div className="grid max-w-3xl grid-cols-1 gap-8 md:gap-12 hover:border-accent">
-            {testimonials.map((testimonial, index) => {
+        {publishedTestimonials.length > 0 ? (
+          <div className="grid gap-5 md:grid-cols-2">
+            {publishedTestimonials.map((testimonial, index) => {
               const initials = testimonial.name
                 .split(" ")
                 .map((part) => part[0])
@@ -26,25 +38,32 @@ export default function Testmonial() {
               return (
                 <article
                   key={`${testimonial.name}-${testimonial.company}-${index}`}
-                  className="testimonial-card relative border border-foreground-200 bg-background-600 p-5 pl-12 text-left sm:p-6 sm:pl-14 hover:border-white hover:rounded-lg"
+                  className="testimonial-card group flex min-h-[18rem] flex-col rounded-2xl border border-foreground-200 bg-background p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl hover:shadow-accent/[0.08] sm:p-7"
                 >
-                  <div
-                    aria-hidden="true"
-                    className="absolute left-0 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full border-4 border-background-600 bg-background-400 text-lg font-bold text-foreground shadow-sm hover:border-accent"
-                    style={testimonial.avatar ? { backgroundImage: `url(${testimonial.avatar})`, backgroundPosition: "center", backgroundSize: "cover" } : undefined}
-                  >
-                    {!testimonial.avatar && initials}
-                  </div>
-                  <div className="min-w-0">
-                    <blockquote className="text-base leading-7 text-foreground-300 sm:text-lg sm:leading-8">
-                      {testimonial.quote}
-                    </blockquote>
-                    <div className="mt-4">
-                      <h3 className="text-lg font-extrabold text-foreground">
-                        {testimonial.name}
-                      </h3>
-                      <p className="mt-0.5 text-sm text-foreground-400">
-                        {testimonial.role}, {testimonial.company}
+                  <Quote size={28} strokeWidth={1.5} aria-hidden="true" className="text-accent/70 transition-transform duration-300 group-hover:scale-110 group-hover:text-accent" />
+                  <blockquote className="mt-5 text-base leading-7 text-foreground-300 sm:text-lg sm:leading-8">
+                    “{testimonial.quote}”
+                  </blockquote>
+                  <div className="mt-auto flex items-center gap-3 border-t border-foreground-100 pt-5">
+                    <div
+                      aria-hidden="true"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent/10 text-sm font-bold text-accent transition-transform duration-300 group-hover:scale-110"
+                      style={
+                        testimonial.avatar
+                          ? {
+                              backgroundImage: `url(${testimonial.avatar})`,
+                              backgroundPosition: "center",
+                              backgroundSize: "cover",
+                            }
+                          : undefined
+                      }
+                    >
+                      {!testimonial.avatar && initials}
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="truncate text-sm font-bold text-foreground transition-colors duration-300 group-hover:text-accent">{testimonial.name}</h3>
+                      <p className="mt-0.5 truncate text-sm text-foreground-400">
+                        {testimonial.role} · {testimonial.company}
                       </p>
                     </div>
                   </div>
@@ -53,9 +72,15 @@ export default function Testmonial() {
             })}
           </div>
         ) : (
-          <p className="max-w-3xl border border-foreground-200 bg-background-600 px-6 py-10 text-center leading-7 text-foreground-400 sm:px-12 sm:py-14">
-            Testimonials will appear here as I collect feedback from people I work with.
-          </p>
+          <div className="max-w-2xl rounded-2xl border border-dashed border-foreground-200 bg-background/70 px-6 py-10 text-center sm:px-10 sm:py-12">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/10 text-accent">
+              <Quote size={22} aria-hidden="true" />
+            </div>
+            <h3 className="mt-5 text-lg font-semibold text-foreground">Feedback is being collected</h3>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-foreground-400">
+              I&apos;ll share verified feedback from collaborators here as projects are completed.
+            </p>
+          </div>
         )}
       </div>
     </section>

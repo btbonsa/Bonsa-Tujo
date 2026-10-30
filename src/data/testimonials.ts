@@ -12,7 +12,7 @@ export const testimonials: Testimonial[] = [
     role: "CEO",
     company: "Walin Saccos",
     quote:
-      "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eaque doloribus autem aperiam earum nostrum omnis blanditiis corporis perspiciatis adipisci nihil.",
+      "",
     avatar: "/testmonials/hailu.JPG"
   },
   {
@@ -20,7 +20,7 @@ export const testimonials: Testimonial[] = [
     role: "CEO",
     company: "Walin Saccos",
     quote:
-      "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eaque doloribus autem aperiam earum nostrum omnis blanditiis corporis perspiciatis adipisci nihil.",
+      "",
     avatar: "/testmonials/mine.png"
 
   },

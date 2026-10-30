@@ -2,8 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+
 :root {
   color-scheme: light;
+
+  --font-sans: var(--font-afacad), ui-sans-serif, system-ui, sans-serif, Apple Color Emoji,
+    Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  --font-display: var(--font-sans);
+
   --background: #ffffff;
   --background-rgb: 255 255 255;
   --surface: #ffffff;
@@ -12,19 +21,199 @@
   --surface-muted-rgb: 245 245 245;
   --surface-raised: #eeeeee;
   --surface-raised-rgb: 238 238 238;
+
   --foreground: #171717;
   --foreground-rgb: 23 23 23;
   --foreground-muted: #5c5c5c;
   --foreground-muted-rgb: 92 92 92;
-  --foreground-subtle: #767676;
-  --foreground-subtle-rgb: 118 118 118;
+  --foreground-subtle: #6b6b6b;
+  --foreground-subtle-rgb: 107 107 107;
+
   --border: rgba(0, 0, 0, 0.12);
-  --accent: #111111;
-  --accent-rgb: 17 17 17;
+  --border-strong: #000000;
+
+  --accent: #171717;
+  --accent-rgb: 23 23 23;
+  --accent-gradient: linear-gradient(135deg, #171717 0%, #2d2d2d 100%);
+
+  /* Optional green accent (commented out for future use)
+  --accent: #059669;
+  --accent-rgb: 5 150 105;
+  --accent-gradient: linear-gradient(135deg, #059669 0%, #047857 100%);
+  */
+
   --button: #080808;
-  --selection-background: #111111;
+  --button-gradient: linear-gradient(135deg, #080808 0%, #1a1a1a 100%);
+
+  --selection-background: #000000;
   --selection-foreground: #ffffff;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-theme: 220ms;
 }
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #101010;
+  --background-rgb: 16 16 16;
+  --surface: #181818;
+  --surface-rgb: 24 24 24;
+  --surface-muted: #131313;
+  --surface-muted-rgb: 19 19 19;
+  --surface-raised: #222222;
+  --surface-raised-rgb: 34 34 34;
+
+  --foreground: #f4f4f4;
+  --foreground-rgb: 244 244 244;
+  --foreground-muted: #c0c0c0;
+  --foreground-muted-rgb: 192 192 192;
+  --foreground-subtle: #a0a0a0;
+  --foreground-subtle-rgb: 160 160 160;
+
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: #ffffff;
+
+  --accent: #f4f4f4;
+  --accent-rgb: 244 244 244;
+  --accent-gradient: linear-gradient(135deg, #f4f4f4 0%, #e0e0e0 100%);
+
+  /* Optional green accent (commented out for future use)
+  --accent: #10b981;
+  --accent-rgb: 16 185 129;
+  --accent-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  */
+
+  --button: #ffffff;
+  --button-gradient: linear-gradient(135deg, #ffffff 0%, #e8e8e8 100%);
+
+  --selection-background: #ffffff;
+  --selection-foreground: #000000;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+html {
+  scroll-padding-top: 5rem; /* anchor links clear a fixed header */
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--foreground-rgb) / 0.3) transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  transition: background-color var(--duration-theme) ease,
+    color var(--duration-theme) ease;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  header,
+  nav,
+  section,
+  article,
+  footer {
+    transition: background-color var(--duration-theme) ease,
+      border-color var(--duration-theme) ease;
+  }
+}
+
+::selection {
+  background: var(--selection-background);
+  color: var(--selection-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Motion utilities
+   ========================================================================== */
+
+/* Scroll reveal: toggle data-visible="true" with an IntersectionObserver.
+   Stagger items with style={{ "--reveal-delay": "120ms" }} */
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 700ms var(--ease-out-expo),
+      transform 700ms var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Legacy class - kept for compatibility, consider migrating to hero-enter */
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float {
+    animation: none;
+  }
+}
+
+/* No motion for people who ask for none */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Theme toggle icons
+   ========================================================================== */
 
 .theme-toggle-icon--light {
   display: none;
@@ -38,75 +227,77 @@
   display: block;
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
-  --background: #101116;
-  --background-rgb: 16 17 22;
-  --surface: #181a22;
-  --surface-rgb: 24 26 34;
-  --surface-muted: #13151c;
-  --surface-muted-rgb: 19 21 28;
-  --surface-raised: #222530;
-  --surface-raised-rgb: 34 37 48;
-  --foreground: #f4f3f8;
-  --foreground-rgb: 244 243 248;
-  --foreground-muted: #c0bfca;
-  --foreground-muted-rgb: 192 191 202;
-  --foreground-subtle: #a09eac;
-  --foreground-subtle-rgb: 160 158 172;
-  --border: rgba(255, 255, 255, 0.12);
-  --accent: #ffffff;
-  --accent-rgb: 0 245 120;
-  --button: #ffffff;
-  --selection-background: #4CAF50;
-  --selection-foreground: #17121f;
+/* ==========================================================================
+   Component styles
+   TODO: move each block into its own component (or Tailwind classes) once
+   you reach that section. Kept here for now so nothing breaks.
+   ========================================================================== */
+
+/* Cards: token-driven hover border. Project cards, the badge and the
+   "More projects" button now style themselves inside their components.
+   TODO: Move this into Tailwind classes */
+.blog-card:hover,
+.testimonial-card:hover {
+  border-color: var(--border-strong);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* ==========================================================================
+   Homepage signature
+   ========================================================================== */
 
-body {
+.hero-section {
   background: var(--background);
-  color: var(--foreground);
-  transition: background-color 220ms ease, color 220ms ease;
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  border-bottom: 1px solid var(--border);
 }
 
-::selection {
-  background: var(--selection-background);
-  color: var(--selection-foreground);
+.hero-accent-word {
+  color: var(--accent);
 }
 
-:root:not([data-theme="dark"]) .blog-card:hover,
-:root:not([data-theme="dark"]) .project-card:hover>div,
-:root:not([data-theme="dark"]) .testimonial-card:hover {
-  border-color: #000000;
+.hero-portrait-wrap {
+  align-self: end;
 }
 
-[data-theme="dark"] .more-projects-button {
-  border-color: #ffffff;
-  color: #ffffff;
+.hero-portrait-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: transform 500ms var(--ease-out-expo);
 }
 
-[data-theme="dark"] .more-projects-button:hover {
-  color: #000000;
+.hero-portrait-wrap:hover .hero-portrait-image {
+  transform: translateY(-0.4rem);
 }
 
-[data-theme="dark"] .selected-work-badge {
-  background-color: #080808;
-  color: rgb(var(--accent-rgb));
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-[data-theme="dark"] .hero-video-overlay {
-  background: linear-gradient(115deg, rgba(12, 13, 19, 0.78), rgba(12, 13, 19, 0.48) 55%, rgba(12, 13, 19, 0.38));
+.hero-enter {
+  animation: hero-enter 800ms var(--ease-out-expo) both;
 }
 
-[data-theme="dark"] .hero-light--lavender {
-  background: radial-gradient(circle, rgba(158, 124, 255, 0.28) 0%, rgba(158, 124, 255, 0.08) 43%, transparent 72%);
+@media (max-width: 639px) {
+  .hero-portrait-wrap {
+    max-width: 19rem;
+  }
 }
 
-[data-theme="dark"] .hero-light--warm {
-  background: radial-gradient(circle, rgba(255, 174, 120, 0.2) 0%, rgba(255, 174, 120, 0.06) 42%, transparent 72%);
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter {
+    animation: none;
+  }
+
+  .hero-portrait-image {
+    transition: none;
+  }
 }
