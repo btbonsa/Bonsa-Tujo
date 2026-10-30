@@ -14,7 +14,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
         <div>
 
-          <p className="mt-1 text-sm text-foreground-300">
+          <p className="mt-1 text-base text-foreground-300 sm:text-sm">
             © <Suspense fallback="2026"><CurrentYear /></Suspense> Bonsa Tujo. All rights reserved.
           </p>
         </div>
@@ -22,7 +22,7 @@ export default function Footer() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href={`mailto:${portfolio.links.email}`}
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-foreground-200 px-4 text-sm font-semibold text-foreground-300 transition hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-foreground-200 px-4 text-base font-semibold text-foreground-300 transition hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
           >
             <Mail size={16} aria-hidden="true" />
             {portfolio.links.email}

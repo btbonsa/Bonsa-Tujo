@@ -6,22 +6,4 @@ export type Testimonial = {
   avatar?: string
 }
 
-export const testimonials: Testimonial[] = [
-  {
-    name: "Hayilu Delsa",
-    role: "CEO",
-    company: "Walin Saccos",
-    quote:
-      "",
-    avatar: "/testmonials/hailu.JPG"
-  },
-  {
-    name: "Hayilu Delsa",
-    role: "CEO",
-    company: "Walin Saccos",
-    quote:
-      "",
-    avatar: "/testmonials/mine.png"
-
-  },
-]
+export const testimonials: Testimonial[] = []

@@ -1,15 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Afacad } from "next/font/google";
 import "./globals.css";
 import ThemeToggle from "../components/theme-toggle";
-
-const afacad = Afacad({
-  variable: "--font-afacad",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-  subsets: ["latin"],
-});
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const DESCRIPTION =
@@ -36,11 +27,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#101010" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#101010",
+  colorScheme: "dark",
 };
 
 // Runs before first paint so the saved theme never flashes
@@ -48,7 +36,7 @@ const themeScript = `(() => { try {
   const saved = localStorage.getItem("theme");
   const theme = saved === "light" || saved === "dark"
     ? saved
-    : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    : "dark";
   document.documentElement.dataset.theme = theme;
 } catch {} })();`;
 
@@ -56,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${afacad.variable} h-full antialiased`}
+      className="h-full antialiased"
       suppressHydrationWarning
     >
       <head>

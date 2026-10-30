@@ -16,13 +16,9 @@ export default function Testmonial() {
       <div className="mx-auto max-w-4xl">
         <div className="mb-12 sm:mb-16">
           <SectionHeading
-            id="testimonial-heading"
             eyebrow="Testimonials"
-            title="Trusted collaboration, meaningful results."
           />
-          <p className="mt-4 max-w-2xl text-base leading-7 text-foreground-400 sm:text-lg">
-            A few words from the people and teams I&apos;ve had the chance to work with.
-          </p>
+       
         </div>
 
         {publishedTestimonials.length > 0 ? (

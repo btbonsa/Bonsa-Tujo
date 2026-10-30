@@ -1,3 +1,4 @@
+
 "use client"
 
 import {
@@ -27,7 +28,7 @@ const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 
 /* -------------------------------------------------------------------------- */
-/*  Scroll progress bar                                                       */
+/* Scroll progress                                                            */
 /* -------------------------------------------------------------------------- */
 
 export function ScrollProgress() {
@@ -68,7 +69,7 @@ export function ScrollProgress() {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Reveal on scroll                                                          */
+/* Reveal animation                                                            */
 /* -------------------------------------------------------------------------- */
 
 type RevealProps = {
@@ -77,7 +78,11 @@ type RevealProps = {
   className?: string
 }
 
-export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
+export function Reveal({
+  children,
+  delay = 0,
+  className = "",
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
 
@@ -92,7 +97,7 @@ export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
           observer.disconnect()
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     )
 
     observer.observe(element)
@@ -104,7 +109,9 @@ export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={`transition duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+        visible
+          ? "translate-y-0 opacity-100"
+          : "translate-y-6 opacity-0"
       } ${className}`}
     >
       {children}
@@ -113,7 +120,7 @@ export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Services                                                                  */
+/* Services                                                                    */
 /* -------------------------------------------------------------------------- */
 
 type Service = {
@@ -127,34 +134,50 @@ type Service = {
 const SERVICES: Service[] = [
   {
     icon: Globe,
-    title: "Website development",
+    title: "Websites",
     description:
-      "Fast, responsive websites that look great on every device and make a strong first impression.",
-    features: ["Responsive, mobile-first design", "SEO-friendly structure", "Smooth, subtle animations"],
+      "Thoughtful, responsive websites that make a strong first impression and turn visitors into customers.",
+    features: [
+      "Mobile-first, responsive layouts",
+      "Clear content and navigation",
+      "Search-ready foundations",
+    ],
     tags: ["Next.js", "React", "Tailwind"],
   },
   {
     icon: Layers,
-    title: "Full-stack applications",
+    title: "Full-stack products",
     description:
-      "Complete web applications, from the interface people use to the systems that power it.",
-    features: ["User accounts and authentication", "Dashboards and data views", "Secure, reliable architecture"],
+      "Complete digital products, from the interface people use to the systems that power it.",
+    features: [
+      "User accounts and authentication",
+      "Dashboards and data views",
+      "Secure, reliable architecture",
+    ],
     tags: ["TypeScript", "Supabase", "PostgreSQL"],
   },
   {
     icon: Smartphone,
-    title: "Mobile apps",
+    title: "Mobile experiences",
     description:
       "Cross-platform mobile apps with a smooth, interactive interface for iOS and Android.",
-    features: ["One codebase, two platforms", "Email confirmations and OTP", "Built for real-world use"],
+    features: [
+      "One codebase, two platforms",
+      "Email confirmations and OTP",
+      "Built for real-world use",
+    ],
     tags: ["React Native", "Supabase", "Expo"],
   },
   {
     icon: LayoutDashboard,
-    title: "Custom business systems",
+    title: "Business systems",
     description:
       "Tailored tools that replace spreadsheets and manual work with something built for your process.",
-    features: ["Admin panels and internal tools", "Reports and records", "Role-based access"],
+    features: [
+      "Admin panels and internal tools",
+      "Reports and records",
+      "Role-based access",
+    ],
     tags: ["React", "Node.js", "APIs"],
   },
   {
@@ -162,19 +185,31 @@ const SERVICES: Service[] = [
     title: "Backend solutions",
     description:
       "Dependable APIs and data layers that keep your product fast, secure, and ready to grow.",
-    features: ["REST APIs and integrations", "Database design", "Authentication and email flows"],
+    features: [
+      "REST APIs and integrations",
+      "Database design",
+      "Authentication and email flows",
+    ],
     tags: ["Node.js", "SQL", "Supabase"],
   },
 ]
 
-function ServiceCard({ service, index }: { service: Service; index: number }) {
+function ServiceCard({
+  service,
+  index,
+}: {
+  service: Service
+  index: number
+}) {
   const { icon: Icon, title, description, features, tags } = service
   const cardRef = useRef<HTMLElement>(null)
 
   const handleMove = (event: MouseEvent<HTMLElement>) => {
     const card = cardRef.current
     if (!card) return
+
     const rect = card.getBoundingClientRect()
+
     card.style.setProperty("--mx", `${event.clientX - rect.left}px`)
     card.style.setProperty("--my", `${event.clientY - rect.top}px`)
   }
@@ -184,49 +219,125 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
       <article
         ref={cardRef}
         onMouseMove={handleMove}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-foreground-200 bg-background p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl sm:p-7"
+        className="
+          group relative flex h-full flex-col overflow-hidden
+          rounded-2xl border border-[#a84423]
+          bg-[#a84423] p-6 text-white
+          shadow-sm shadow-[#7b321c]/10 transition-all duration-300
+          hover:-translate-y-1
+          hover:border-[#8f351b]
+          hover:shadow-xl hover:shadow-[#7b321c]/20
+          sm:p-7
+        "
       >
-        {/* Mouse-follow spotlight */}
+        {/* Mouse-follow glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="
+            pointer-events-none absolute inset-0
+            opacity-0 transition-opacity duration-300
+            group-hover:opacity-100
+          "
           style={{
             background:
-              "radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, currentColor 14%, transparent), transparent 70%)",
+              "radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 12%), transparent 75%)",
           }}
         />
 
+        {/* Top section */}
         <div className="relative flex items-start justify-between">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/10 text-accent transition duration-300 group-hover:scale-110 group-hover:bg-accent group-hover:text-background">
-            <Icon size={26} aria-hidden="true" />
+          <span
+            className="
+              flex h-14 w-14 items-center justify-center
+              rounded-2xl border border-white/25
+              bg-white/10 text-white
+              transition-all duration-300
+              group-hover:scale-110 group-hover:rotate-3 group-hover:bg-white/20
+            "
+          >
+            <Icon size={26} strokeWidth={1.8} aria-hidden="true" />
           </span>
+
           <span
             aria-hidden="true"
-            className="text-3xl font-light tabular-nums text-foreground-200 transition-colors duration-300 group-hover:text-accent/60"
+            className="
+              text-3xl font-light tabular-nums
+              text-white/55
+              transition-colors duration-300
+              group-hover:text-white
+            "
           >
             {String(index + 1).padStart(2, "0")}
           </span>
         </div>
 
-        <h3 className="relative mt-6 text-xl font-semibold text-foreground">{title}</h3>
-        <p className="relative mt-2 text-sm leading-6 text-foreground-400 sm:text-base sm:leading-7">
+        {/* Content */}
+        <h3
+          className="
+            relative mt-6 text-xl font-bold
+            leading-snug tracking-tight
+            text-white sm:text-2xl
+          "
+        >
+          {title}
+        </h3>
+
+        <p
+          className="
+            relative mt-3 text-sm leading-7
+            text-white/85
+            sm:text-base sm:leading-8
+          "
+        >
           {description}
         </p>
 
-        <ul className="relative mt-5 space-y-2.5">
+        {/* Features */}
+        <ul className="relative mt-6 space-y-3">
           {features.map((feature) => (
-            <li key={feature} className="flex items-start gap-2.5 text-sm text-foreground">
-              <Check size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
+            <li
+              key={feature}
+              className="
+                flex items-start gap-3
+                text-sm font-medium leading-6
+                text-white
+                transition-transform duration-300
+                hover:translate-x-1
+                sm:text-base
+              "
+            >
+              <span
+                className="
+                  mt-0.5 flex h-5 w-5 shrink-0
+                  items-center justify-center
+                  rounded-full bg-white/15 text-white
+                "
+              >
+                <Check size={12} strokeWidth={3} aria-hidden="true" />
+              </span>
+
               {feature}
             </li>
           ))}
         </ul>
 
-        <ul className="relative mt-6 flex flex-wrap gap-2 pt-1" aria-label={`${title} technologies`}>
+        {/* Technology tags */}
+        <ul
+          className="relative mt-auto flex flex-wrap gap-2 pt-7"
+          aria-label={`${title} technologies`}
+        >
           {tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-full border border-foreground-200 bg-background-500 px-3 py-1 text-xs font-medium text-foreground-400 transition-colors duration-300 group-hover:border-accent/30"
+              className="
+                rounded-full border border-white/30
+                bg-white/10 px-3 py-1.5
+                text-xs font-medium text-white
+                transition-all duration-300
+                hover:border-white/60
+                hover:bg-white/20 hover:text-white
+                sm:text-sm
+              "
             >
               {tag}
             </li>
@@ -239,16 +350,20 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 
 export function ServicesGrid() {
   return (
-    <div className="grid gap-5 sm:gap-6 md:grid-cols-2">
+    <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
       {SERVICES.map((service, index) => (
-        <ServiceCard key={service.title} service={service} index={index} />
+        <ServiceCard
+          key={service.title}
+          service={service}
+          index={index}
+        />
       ))}
     </div>
   )
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Process timeline                                                          */
+/* Process timeline                                                            */
 /* -------------------------------------------------------------------------- */
 
 type Step = {
@@ -260,52 +375,41 @@ type Step = {
 const STEPS: Step[] = [
   {
     icon: MessageSquare,
-    title: "Discovery",
-    text: "We talk through your goals, audience, and requirements so I fully understand what you need.",
+    title: "Listen",
+    text: "We talk through your goals, audience, and requirements so I understand what matters most.",
   },
   {
     icon: PenTool,
-    title: "Plan and design",
-    text: "I outline the structure, features, and interface, and share it with you before any code is written.",
+    title: "Shape",
+    text: "We set the strategy, structure, and design direction before development begins.",
   },
   {
     icon: Code2,
-    title: "Build and review",
-    text: "I develop in clear stages and share progress regularly, so you can give feedback along the way.",
+    title: "Build",
+    text: "I develop in clear stages and share regular progress so you can shape the result as we go.",
   },
   {
     icon: Rocket,
-    title: "Launch and support",
-    text: "I test, deploy, and stay available for fixes and improvements after your product goes live.",
+    title: "Launch",
+    text: "We test, deploy, and make a plan for support after your product goes live.",
   },
 ]
 
 export function ProcessTimeline() {
   return (
-    <ol className="relative space-y-8 sm:space-y-10">
-      {/* Connecting line */}
-      <div
-        aria-hidden="true"
-        className="absolute bottom-8 left-[1.6rem] top-8 w-px bg-gradient-to-b from-accent/60 via-foreground-200 to-transparent"
-      />
-
+    <ol className="grid gap-0 md:grid-cols-4">
       {STEPS.map(({ icon: Icon, title, text }, index) => (
-        <li key={title} className="relative">
-          <Reveal delay={index * 100}>
-            <div className="flex items-start gap-5 sm:gap-6">
-              <span className="relative z-10 flex h-[3.25rem] w-[3.25rem] shrink-0 items-center justify-center rounded-full border border-accent/40 bg-background text-accent shadow-sm">
-                <Icon size={22} aria-hidden="true" />
-              </span>
-
-              <div className="min-w-0 flex-1 rounded-2xl border border-foreground-200 bg-background-500 p-5 transition duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md sm:p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
-                  Step {index + 1}
-                </p>
-                <h3 className="mt-1.5 text-lg font-semibold text-foreground">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-foreground-400 sm:text-base sm:leading-7">
-                  {text}
-                </p>
+        <li key={title} className="border-t border-white/20 md:border-t-0 md:border-l md:first:border-l-0">
+          <Reveal delay={index * 100} className="h-full">
+            <div className="group h-full py-6 transition-transform duration-300 hover:-translate-y-1 md:px-5 md:py-2 md:first:pl-0">
+              <div className="flex items-center justify-between">
+                <span className="font-serif text-4xl italic text-[#e18a60]">
+                  0{index + 1}
+                </span>
+                <Icon size={20} strokeWidth={1.7} className="text-white/55 transition-colors group-hover:text-[#e18a60]" aria-hidden="true" />
               </div>
+              <h3 className="mt-8 font-serif text-2xl text-white">{title}</h3>
+              <p className="mt-3 text-sm leading-7 text-white/65 sm:text-base">{text}</p>
             </div>
           </Reveal>
         </li>
@@ -315,50 +419,111 @@ export function ProcessTimeline() {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Call to action (inverted card: works with the monochrome theme)           */
+/* Call to action                                                              */
 /* -------------------------------------------------------------------------- */
 
 export function CtaCard() {
   return (
     <Reveal className="mx-auto max-w-4xl">
-      <div className="relative overflow-hidden rounded-3xl bg-foreground px-6 py-12 text-center text-background shadow-2xl sm:px-12 sm:py-16">
-        {/* Glows */}
+      <div
+        className="
+          relative overflow-hidden rounded-3xl
+          border border-accent/20
+          bg-background-500
+          px-6 py-12 text-center
+          shadow-xl shadow-accent/5
+          sm:px-12 sm:py-16
+        "
+      >
+        {/* Decorative gradients */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-background/10 blur-3xl"
+          className="
+            pointer-events-none absolute -left-20 -top-20
+            h-72 w-72 rounded-full
+            bg-accent/10 blur-3xl
+          "
         />
+
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-20 -right-10 h-72 w-72 rounded-full bg-background/10 blur-3xl"
+          className="
+            pointer-events-none absolute -bottom-24 -right-16
+            h-80 w-80 rounded-full
+            bg-accent/10 blur-3xl
+          "
         />
 
         <div className="relative">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-background/70">
+          <p
+            className="
+              text-sm font-bold uppercase
+              tracking-[0.18em] text-accent
+            "
+          >
             Let&apos;s work together
           </p>
-          <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+
+          <h2
+            className="
+              mx-auto mt-4 max-w-2xl
+              text-3xl font-bold leading-tight
+              tracking-tight text-foreground
+              sm:text-4xl lg:text-5xl
+            "
+          >
             Have an idea? Let&apos;s build it.
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-7 opacity-80 sm:text-lg sm:leading-8">
-            Tell me what you have in mind. I&apos;ll get back to you with a plan, a timeline, and
-            honest advice on the best way to bring it to life.
+
+          <p
+            className="
+              mx-auto mt-5 max-w-xl
+              text-base leading-7
+              text-foreground-400
+              sm:text-lg sm:leading-8
+            "
+          >
+            Tell me what you have in mind. I&apos;ll get back to you with a
+            plan, a timeline, and honest advice on the best way to bring
+            it to life.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/#contact"
-              className={`group inline-flex min-h-12 items-center gap-2 rounded-full bg-background px-7 text-sm font-semibold text-foreground shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:scale-105 ${FOCUS_RING}`}
+              href="/#contacts"
+              className={`
+                group inline-flex min-h-12 items-center gap-2
+                rounded-full bg-accent px-7
+                text-sm font-semibold text-white
+                shadow-lg shadow-accent/20
+                transition-all duration-300
+                hover:-translate-y-0.5
+                hover:bg-accent/90 hover:shadow-accent/30
+                ${FOCUS_RING}
+              `}
             >
               Start a project
+
               <ArrowRight
                 size={16}
                 aria-hidden="true"
                 className="transition-transform duration-200 group-hover:translate-x-1"
               />
             </Link>
+
             <Link
               href="/#projects"
-              className={`inline-flex min-h-12 items-center rounded-full border border-background/30 px-7 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 hover:border-background/60 ${FOCUS_RING}`}
+              className={`
+                inline-flex min-h-12 items-center
+                rounded-full border border-foreground-200
+                bg-background px-7
+                text-sm font-semibold text-foreground
+                transition-all duration-300
+                hover:-translate-y-0.5
+                hover:border-accent/50
+                hover:bg-accent/5 hover:text-accent
+                ${FOCUS_RING}
+              `}
             >
               View my work
             </Link>

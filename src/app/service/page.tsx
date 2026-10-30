@@ -1,266 +1,323 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowDown, ArrowRight, ChevronDown, Code2, Gauge, MessagesSquare } from "lucide-react"
-import Navbar from "../../components/navbar"
-import Footer from "../../components/footer"
+import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "lucide-react"
+import { portfolio } from "../../data/portfolio"
+import { projects } from "../../data/projects"
 import {
-  CtaCard,
   ProcessTimeline,
   Reveal,
   ScrollProgress,
   ServicesGrid,
 } from "../../components/services-interactive"
+import Navbar from "../../components/navbar"
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Website development, full-stack applications, mobile apps, custom business systems, and backend solutions by Bonsa Tujo.",
+    "Independent web design and development for websites, digital products, and thoughtful online experiences by Bonsa Tujo.",
 }
 
-const EYEBROW = "text-sm font-bold uppercase tracking-[0.18em] text-foreground-400"
+const FOCUS =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a84423] focus-visible:ring-offset-4 focus-visible:ring-offset-[#fbf8f3]"
 
-const FOCUS_RING =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-
-const VALUES = [
-  {
-    icon: Code2,
-    title: "Clean, maintainable code",
-    text: "Built with modern tools and clear structure, so your product is easy to extend later.",
-  },
-  {
-    icon: Gauge,
-    title: "Fast and responsive",
-    text: "Performance and mobile-first design are part of the build from day one, not an afterthought.",
-  },
-  {
-    icon: MessagesSquare,
-    title: "Clear communication",
-    text: "Regular updates and honest timelines, so you always know where your project stands.",
-  },
-]
-
-const FAQS = [
-  {
-    q: "How long does a typical project take?",
-    a: "A simple website can take one to two weeks. Larger web or mobile applications usually take several weeks to a few months, depending on scope. I'll give you a realistic timeline after our first conversation.",
-  },
-  {
-    q: "What technologies do you use?",
-    a: "Mostly Next.js, React, TypeScript, and Tailwind CSS on the frontend, with Supabase and other backend tools behind the scenes. For mobile apps I use React Native. I choose the stack that fits your project rather than forcing one.",
-  },
-  {
-    q: "Can you work with an existing project or design?",
-    a: "Yes. I can improve or extend an existing codebase, or build from your designs. If you don't have a design yet, I can help shape the interface too.",
-  },
-  {
-    q: "Do you offer support after launch?",
-    a: "Yes. I can help with fixes, updates, and new features after launch, so your product keeps improving as your needs grow.",
-  },
-  {
-    q: "How do we get started?",
-    a: "Send me a message with a short description of what you want to build. We'll talk through your goals, and I'll follow up with a plan and a timeline.",
-  },
-]
+const DISCIPLINES = ["Strategy", "Design", "Development", "Launch"]
 
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
+    <div
+      id="top"
+      className="min-h-screen overflow-hidden bg-[#fbf8f3] text-[#292521] selection:bg-[#a84423] selection:text-white"
+    >
       <ScrollProgress />
       <Navbar />
 
       <main>
-        {/* Intro */}
         <section
-          aria-labelledby="services-heading"
-          className="relative overflow-hidden border-b border-foreground-200 bg-background px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-36"
+          aria-labelledby="hero-heading"
+          className="relative isolate overflow-hidden px-5 pb-0 pt-36 sm:px-8 sm:pt-44"
         >
-          {/* Decorative glows */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
+            className="pointer-events-none absolute -right-52 top-24 -z-10 hidden aspect-square w-[46rem] rounded-full border border-[#d9cfc1] lg:block"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 bottom-0 h-64 w-64 rounded-full bg-accent/5 blur-3xl"
+            className="pointer-events-none absolute -right-28 top-48 -z-10 hidden aspect-square w-[34rem] rounded-full border border-[#d9cfc1]/80 lg:block"
           />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-12 top-72 -z-10 hidden aspect-square w-[19rem] rounded-full border border-[#d9cfc1]/70 lg:block"
+          />
+          <div className="mx-auto max-w-6xl">
+            <div className="max-w-4xl">
+              <Reveal>
+                <p className="inline-flex items-center gap-2.5 rounded-full border border-[#d8cfc4] bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#554d44] sm:text-sm">
+                  <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#a84423] opacity-40 motion-reduce:animate-none" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#a84423]" />
+                  </span>
+                  Independent designer &amp; developer
+                </p>
+              </Reveal>
 
-          <div className="relative mx-auto max-w-4xl">
-            <Reveal>
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-accent">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:animate-none" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                </span>
-                What I can build for you
-              </span>
-            </Reveal>
+              <Reveal delay={100}>
+                <h1
+                  id="hero-heading"
+                  className="mt-8 max-w-4xl font-serif text-5xl font-medium leading-[1.02] tracking-[-0.045em] sm:text-7xl lg:text-[6.5rem]"
+                >
+                  Digital experiences
+                  <br className="hidden sm:block" /> made to{" "}
+                  <span className="italic text-[#a84423]">matter.</span>
+                </h1>
+              </Reveal>
 
-            <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,1fr)_15rem] md:items-end">
-              <div>
-                <Reveal delay={100}>
-                  <h1
-                    id="services-heading"
-                    className="max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
-                  >
-                    Full-stack solutions, from idea to{" "}
-                    <span className="text-accent">launch</span>.
-                  </h1>
-                </Reveal>
-                <Reveal delay={200}>
-                  <p className="mt-6 max-w-2xl text-base leading-7 text-foreground-400 sm:text-lg sm:leading-8">
-                    I design and develop websites, web applications, mobile apps,
-                    and custom systems that help people and businesses get things
-                    done.
+              <Reveal delay={200}>
+                <div className="mt-8 flex max-w-3xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+                  <p className="max-w-xl text-base leading-7 text-[#625b53] sm:text-lg sm:leading-8">
+                    I design and build websites and digital products with care—from
+                    the first sketch to the details that make the experience feel
+                    effortless.
                   </p>
-                </Reveal>
-                <Reveal delay={300}>
-                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <div className="flex shrink-0 flex-wrap items-center gap-4">
                     <Link
-                      href="/#contact"
-                      className={`group inline-flex min-h-11 items-center gap-2 rounded-full bg-button-gradient px-6 text-sm font-semibold text-background shadow-lg shadow-foreground/10 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl ${FOCUS_RING}`}
+                      href="#contact"
+                      className={`group inline-flex min-h-10 items-center gap-2 rounded-full bg-[#a84423] px-5 text-xs font-semibold text-white shadow-lg shadow-[#8d3c22]/15 transition hover:-translate-y-0.5 hover:bg-[#8f351b] sm:text-sm ${FOCUS}`}
                     >
                       Start a project
-                      <ArrowRight
-                        size={16}
-                        aria-hidden="true"
-                        className="transition-transform duration-200 group-hover:translate-x-1"
-                      />
+                      <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
                     </Link>
-                    <a
-                      href="#services-list"
-                      className={`group inline-flex min-h-11 items-center gap-2 rounded-full border border-foreground-200 bg-background/60 px-6 text-sm font-semibold text-foreground backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent ${FOCUS_RING}`}
+                    <Link
+                      href="#services"
+                      className={`inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-[#49423b] transition hover:text-[#a84423] sm:text-sm ${FOCUS}`}
                     >
-                      Explore services
-                      <ArrowDown
-                        size={16}
-                        aria-hidden="true"
-                        className="transition-transform duration-200 group-hover:translate-y-0.5"
-                      />
-                    </a>
+                      Explore what I do
+                      <ArrowDown size={15} aria-hidden="true" />
+                    </Link>
                   </div>
-                </Reveal>
-              </div>
+                </div>
+              </Reveal>
+            </div>
+
+            <div className="mt-20 flex items-end justify-between border-t border-[#d8cfc4] py-4 text-xs font-medium uppercase tracking-[0.14em] text-[#71685f] sm:mt-28 sm:py-5">
+              <span>Independent designer &amp; developer</span>
+              <span className="hidden sm:inline">Thoughtful by design. Built to last.</span>
             </div>
           </div>
-        </section>
 
-        {/* Why work with me */}
-        <section
-          aria-labelledby="values-heading"
-          className="border-b border-foreground-200 bg-background px-5 py-14 sm:px-8 sm:py-16"
-        >
-          <div className="mx-auto max-w-4xl">
-            <h2 id="values-heading" className="sr-only">
-              Why work with me
-            </h2>
-            <ul className="grid gap-8 sm:grid-cols-3">
-              {VALUES.map(({ icon: Icon, title, text }, index) => (
-                <li key={title}>
-                  <Reveal delay={index * 100}>
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                      <Icon size={20} aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-4 text-base font-semibold text-foreground">{title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-foreground-400">{text}</p>
-                  </Reveal>
+          <div className="overflow-hidden border-b border-[#d8cfc4] py-5 sm:py-6">
+            <ul className="motion-safe:animate-marquee flex w-max items-center gap-8 text-xs font-semibold uppercase tracking-[0.2em] text-[#625b53] sm:gap-12 sm:text-sm">
+              {[...DISCIPLINES, ...DISCIPLINES].map((discipline, index) => (
+                <li
+                  key={`${discipline}-${index}`}
+                  aria-hidden={index >= DISCIPLINES.length}
+                  className="flex items-center gap-8 sm:gap-12"
+                >
+                  {discipline}
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#a84423]" aria-hidden="true" />
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* Services */}
         <section
-          id="services-list"
-          aria-labelledby="services-list-heading"
-          className="scroll-mt-24 bg-background-600 px-5 py-16 sm:px-8 sm:py-24"
+          id="services"
+          aria-labelledby="services-heading"
+          className="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-28"
         >
-          <div className="mx-auto max-w-4xl">
-            <Reveal className="mb-10 sm:mb-12">
-              <p className={EYEBROW}>Services</p>
-              <h2
-                id="services-list-heading"
-                className="mt-3 text-3xl font-bold leading-tight text-foreground sm:text-4xl"
-              >
-                What I do
-              </h2>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-foreground-400">
-                Whether you need a single page or a full product, here is how I can help.
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a84423]">
+                  What I can help with
+                </p>
+                <h2
+                  id="services-heading"
+                  className="mt-4 max-w-3xl font-serif text-4xl font-medium leading-tight tracking-tight sm:text-6xl"
+                >
+                  From first sketch to final launch.
+                </h2>
+              </div>
+              <p className="max-w-sm text-base leading-7 text-[#625b53]">
+                Good work starts with understanding the problem. Then we make
+                something clear, useful, and distinctly yours.
               </p>
             </Reveal>
-
             <ServicesGrid />
           </div>
         </section>
 
-        {/* Process */}
         <section
+          id="process"
           aria-labelledby="process-heading"
-          className="bg-background px-5 py-16 sm:px-8 sm:py-24"
+          className="scroll-mt-20 bg-[#292521] px-5 py-20 text-white sm:px-8 sm:py-28"
         >
-          <div className="mx-auto max-w-4xl">
-            <Reveal className="mb-10 sm:mb-12">
-              <p className={EYEBROW}>A straightforward process</p>
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="mb-12 max-w-2xl sm:mb-16">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#e18a60]">
+                The way we work
+              </p>
               <h2
                 id="process-heading"
-                className="mt-3 text-3xl font-bold leading-tight text-foreground sm:text-4xl"
+                className="mt-4 font-serif text-4xl font-medium leading-tight tracking-tight sm:text-6xl"
               >
-                From first conversation to launch
+                Clear process. No surprises.
               </h2>
             </Reveal>
-
             <ProcessTimeline />
           </div>
         </section>
 
-        {/* FAQ */}
         <section
-          aria-labelledby="faq-heading"
-          className="border-t border-foreground-200 bg-background-600 px-5 py-16 sm:px-8 sm:py-24"
+          id="about"
+          aria-labelledby="about-heading"
+          className="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-28"
         >
-          <div className="mx-auto max-w-3xl">
-            <Reveal className="mb-10">
-              <p className={EYEBROW}>FAQ</p>
+          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_0.85fr] lg:items-center lg:gap-20">
+            <Reveal>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a84423]">
+                A direct partnership
+              </p>
               <h2
-                id="faq-heading"
-                className="mt-3 text-3xl font-bold leading-tight text-foreground sm:text-4xl"
+                id="about-heading"
+                className="mt-4 max-w-2xl font-serif text-4xl font-medium leading-tight tracking-tight sm:text-6xl"
               >
-                Common questions
+                Senior thinking, without the agency layers.
               </h2>
+              <p className="mt-6 max-w-xl text-base leading-8 text-[#625b53] sm:text-lg">
+                You work directly with the person designing and building your
+                product. That means fewer handoffs, thoughtful technical choices,
+                and a close collaboration from our first conversation through
+                launch.
+              </p>
+              <Link
+                href="#contact"
+                className={`mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#a84423] transition hover:gap-3 ${FOCUS}`}
+              >
+                Let&apos;s talk about your idea
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </Reveal>
 
-            <div className="space-y-3">
-              {FAQS.map(({ q, a }, index) => (
-                <Reveal key={q} delay={index * 60}>
-                  <details className="group rounded-2xl border border-foreground-200 bg-background transition duration-300 open:border-accent/40 open:shadow-md hover:border-accent/30">
-                    <summary
-                      className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left text-base font-semibold text-foreground marker:content-none [&::-webkit-details-marker]:hidden sm:px-6 ${FOCUS_RING}`}
-                    >
-                      {q}
-                      <ChevronDown
-                        size={18}
-                        aria-hidden="true"
-                        className="shrink-0 text-accent transition-transform duration-300 group-open:rotate-180"
-                      />
-                    </summary>
-                    <p className="px-5 pb-5 text-sm leading-7 text-foreground-400 sm:px-6 sm:text-base">
-                      {a}
-                    </p>
-                  </details>
-                </Reveal>
+            <Reveal delay={120}>
+              <div
+                aria-hidden="true"
+                className="overflow-hidden rounded-2xl border border-[#453d36] bg-[#292521] shadow-2xl shadow-[#392b20]/15"
+              >
+                <div className="flex items-center gap-2 border-b border-white/10 px-5 py-4">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#d67a56]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#d4a15f]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#8fa17a]" />
+                  <span className="ml-3 text-xs text-white/45">the_work.ts</span>
+                </div>
+                <div className="space-y-3 px-5 py-7 font-mono text-xs leading-6 sm:px-8 sm:py-9 sm:text-sm">
+                  <p className="text-white/40">{"// A good digital experience"}</p>
+                  <p>
+                    <span className="text-[#d99b76]">const</span>{" "}
+                    <span className="text-[#f4d7a1]">approach</span> = {"{"}
+                  </p>
+                  <p className="pl-5 text-white/80">
+                    clarity: <span className="text-[#a8c59a]">&quot;always&quot;</span>,
+                  </p>
+                  <p className="pl-5 text-white/80">
+                    craft: <span className="text-[#a8c59a]">&quot;in every detail&quot;</span>,
+                  </p>
+                  <p className="pl-5 text-white/80">
+                    collaboration: <span className="text-[#a8c59a]">&quot;all the way&quot;</span>,
+                  </p>
+                  <p>{"}"}</p>
+                  <p className="pt-3 text-[#e18a60]">
+                    approach.build(somethingMeaningful)
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+
+            <ul className="grid grid-cols-3 gap-4 border-t border-[#d8cfc4] pt-8 lg:col-span-2 lg:mt-2">
+              {[
+                { value: `${projects.length}+`, label: "Selected builds" },
+                { value: "5", label: "Service areas" },
+                { value: "4", label: "Clear stages" },
+              ].map(({ value, label }) => (
+                <li key={label}>
+                  <p className="font-serif text-3xl text-[#a84423] sm:text-5xl">{value}</p>
+                  <p className="mt-2 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#71685f] sm:text-xs">
+                    {label}
+                  </p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
-        {/* Call to action */}
-        <section className="bg-background px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
-          <CtaCard />
+        <section
+          id="contact"
+          aria-labelledby="contact-heading"
+          className="scroll-mt-20 px-5 pb-16 sm:px-8 sm:pb-20"
+        >
+          <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-[#a84423] px-6 py-14 text-white sm:px-12 sm:py-20 lg:px-20">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border border-white/20 sm:h-[28rem] sm:w-[28rem]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-5 -top-16 h-52 w-52 rounded-full border border-white/20 sm:right-16 sm:h-72 sm:w-72" />
+            <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/75">
+                  Have something in mind?
+                </p>
+                <h2
+                  id="contact-heading"
+                  className="mt-4 max-w-3xl font-serif text-4xl font-medium leading-tight tracking-tight sm:text-6xl"
+                >
+                  Let&apos;s make it worth remembering.
+                </h2>
+                <p className="mt-5 max-w-xl text-base leading-7 text-white/85 sm:text-lg">
+                  Tell me a little about what you&apos;re building. I&apos;ll get back to you
+                  personally and we can talk through the next steps.
+                </p>
+                <a
+                  href={`mailto:${portfolio.links.email}`}
+                  className={`mt-8 inline-flex items-center gap-3 break-all rounded-sm text-lg font-semibold underline decoration-white/50 underline-offset-8 transition hover:decoration-white sm:text-2xl ${FOCUS}`}
+                >
+                  <Mail size={20} aria-hidden="true" className="shrink-0" />
+                  {portfolio.links.email}
+                </a>
+              </div>
+              <div className="grid gap-5 border-t border-white/25 pt-5 text-sm sm:grid-cols-2 lg:w-72 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/65">
+                    Project availability
+                  </p>
+                  <p className="mt-2 font-medium">Let&apos;s discuss your timeline</p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/65">
+                    Reply time
+                  </p>
+                  <p className="mt-2 font-medium">I&apos;ll respond personally by email</p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </section>
       </main>
 
-      <Footer />
+      <footer className="border-t border-[#d8cfc4] px-5 py-7 sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#292521] font-serif text-base text-[#fbf8f3]">
+              B
+            </span>
+            <div>
+              <p className="text-sm font-semibold">Bonsa Tujo</p>
+              <p className="text-xs text-[#71685f]">Independent design &amp; development</p>
+            </div>
+          </div>
+          <p className="text-xs text-[#71685f]">Bonsa Tujo</p>
+          <Link href="#top" className={`inline-flex items-center gap-2 text-sm font-semibold transition hover:text-[#a84423] ${FOCUS}`}>
+            Back to top
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+      </footer>
     </div>
   )
 }

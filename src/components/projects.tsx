@@ -4,7 +4,6 @@ import Image from "next/image"
 import { useState } from "react"
 import { Code2, ExternalLink, FolderOpen } from "lucide-react"
 import { projects, type Project, type ProjectCategory } from "../data/projects"
-import SectionHeading from "./section-heading"
 import TiltCard from "./tilt-card"
 
 const PROJECTS_PER_PAGE = 3
@@ -22,7 +21,7 @@ const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 
 const LINK_BUTTON =
-  `inline-flex min-h-8 items-center gap-2 rounded-xl border border-foreground-200 px-4 py-2 text-sm font-medium text-foreground-400 transition hover:border-accent/40 hover:text-accent ${FOCUS_RING}`
+  `inline-flex min-h-9 items-center gap-2 rounded-xl border border-foreground-200 px-4 py-2.5 text-base font-medium text-foreground-400 transition hover:border-accent/40 hover:text-accent ${FOCUS_RING}`
 
 export default function Projects() {
   const [category, setCategory] = useState<Filter>("all")
@@ -45,17 +44,9 @@ export default function Projects() {
       className="scroll-mt-24 bg-background-600 px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28"
     >
       <div className="mx-auto max-w-4xl">
-        <div className="mb-12 sm:mb-16">
-          <SectionHeading
-            id="projects-heading"
-            eyebrow="Portfolio"
-            title="Selected work"
-          />
-        </div>
 
-        {/* Count + category filter */}
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p aria-live="polite" className="text-sm text-foreground-400">
+          <p aria-live="polite" className="text-base text-foreground-400 sm:text-lg">
             <span className="font-semibold text-foreground">
               {filteredProjects.length.toString().padStart(2, "0")}
             </span>{" "}
@@ -75,7 +66,7 @@ export default function Projects() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => selectCategory(filter.value)}
-                  className={`rounded-xl border px-4 py-2 text-sm font-medium transition ${FOCUS_RING} ${
+                  className={`rounded-xl border px-5 py-1.5 text-sm h-8 font-medium transition ${FOCUS_RING} ${
                     active
                       ? "border-accent bg-accent text-background"
                       : "border-foreground-200 bg-background text-foreground-400 hover:border-accent/40 hover:text-accent"
@@ -88,7 +79,6 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Project list */}
         {filteredProjects.length > 0 ? (
           <div className="relative space-y-8 before:absolute before:bottom-4 before:left-4 before:top-4 before:hidden before:border-l before:border-dashed before:border-accent/50 md:before:block">
             {visibleProjects.map((project, index) => (
@@ -144,11 +134,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <TiltCard maxTilt={5}>
       <article
-        // Stagger within a batch, so items added by "More projects" don't wait longer
         style={{ animationDelay: `${(index % PROJECTS_PER_PAGE) * 70}ms` }}
         className="group relative grid gap-3 md:grid-cols-[240px_minmax(0,1fr)] md:pl-12 motion-safe:animate-fade-up"
       >
-        {/* Timeline dot */}
         <span
           aria-hidden="true"
           className="absolute left-[9px] top-1/2 z-10 hidden h-3.5 w-3.5 -translate-y-1/2 rounded-full border-2 border-accent bg-background ring-4 ring-accent/20 md:block"
@@ -173,16 +161,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           )}
         </div>
 
-        <div className="flex min-h-full flex-col justify-between rounded-xl border border-foreground-200 bg-background p-4 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-accent/60 group-hover:shadow-xl group-hover:shadow-accent/[0.08] sm:p-5">
+        <div className="flex min-h-full flex-col justify-between rounded-xl border border-foreground-200 bg-background p-5 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-accent/60 group-hover:shadow-xl group-hover:shadow-accent/[0.08] sm:p-6">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
-              {project.category === "mobile-app" ? "Mobile app" : project.category}
-            </p>
-            <h3 className="text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+            <h3 className="text-xl font-bold leading-snug text-foreground sm:text-2xl">
               {project.title}
             </h3>
             {description && (
-              <p className="mt-4 text-sm leading-6 text-foreground-400 sm:leading-7">
+              <p className="mt-4 text-base leading-7 text-foreground-400 sm:text-md sm:leading-8">
                 {description}
               </p>
             )}

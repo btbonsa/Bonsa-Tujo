@@ -15,11 +15,8 @@ export default function Blog() {
     >
       <div className="mx-auto max-w-4xl">
         <header className="mb-12 sm:mb-16">
-          <SectionHeading id="blog-heading" title="Notes from the process." />
-          <p className="mt-4 max-w-2xl text-base leading-7 text-foreground-400 sm:text-lg">
-            Practical reflections on building reliable products, designing clear interfaces,
-            and learning in public.
-          </p>
+          <SectionHeading  eyebrow="Notes from the process." />
+       
         </header>
 
         {blogPosts.length > 0 ? (
@@ -45,13 +42,13 @@ export default function Blog() {
                 </Link>
 
                 <div className="flex flex-col p-6 sm:p-7">
-                  <h3 className="mt-3 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                  <h3 className="mt-3 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                     <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                   </h3>
-                  <p className="mt-3 text-sm leading-7 text-foreground-400">{post.excerpt}</p>
+                  <p className="mt-3 text-base leading-7 text-foreground-400 sm:text-md sm:leading-8">{post.excerpt}</p>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className={`mt-auto inline-flex w-fit items-center gap-2 pt-6 text-sm font-semibold text-accent transition-all hover:gap-3 ${LINK_FOCUS}`}
+                    className={`mt-auto inline-flex w-fit items-center gap-2 pt-6 text-base font-semibold text-accent transition-all hover:gap-3 sm:text-md ${LINK_FOCUS}`}
                   >
                     Read article <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
@@ -67,14 +64,14 @@ export default function Blog() {
               </div>
             </div>
             <div className="p-7 sm:p-9">
-              <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent sm:text-sm">
                 <PenLine size={14} aria-hidden="true" />
                 Writing in progress
               </div>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-foreground">
+              <h3 className="mt-4 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                 Useful notes are on the way.
               </h3>
-              <p className="mt-3 max-w-lg text-sm leading-7 text-foreground-400 sm:text-base">
+              <p className="mt-3 max-w-lg text-base leading-7 text-foreground-400 sm:text-lg sm:leading-8">
                 This space will collect practical lessons from product work, engineering,
                 and the decisions behind the interface.
               </p>

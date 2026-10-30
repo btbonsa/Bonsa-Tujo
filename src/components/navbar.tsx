@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 
-const navlinks = [
+const homeNavlinks = [
   { label: "Home", href: "/#home" },
   { label: "Education", href: "/#education" },
   { label: "Projects", href: "/#projects" },
@@ -17,6 +17,10 @@ const navlinks = [
 
 export default function Navbar() {
   const pathname = usePathname()
+  const isServicesPage = pathname === "/service"
+  const navlinks = homeNavlinks
+  const contactHref = isServicesPage ? "/service#contact" : "/#contacts"
+  const contactLabel = isServicesPage ? "Let's talk" : "Contact me"
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [visible, setVisible] = useState(false)
 
@@ -40,41 +44,41 @@ export default function Navbar() {
       suppressHydrationWarning
     >
       <nav aria-label="Main navigation" className="mx-auto flex max-w-6xl items-center justify-between border-b border-foreground-100 bg-background/90 px-5 py-4 shadow-sm shadow-foreground/[0.03] backdrop-blur-xl sm:px-8">
-        <Link href="/#home" onClick={() => setMobileMenuOpen(false)} className="shrink-0 text-xl font-bold tracking-wide text-foreground">
+        <Link href={isServicesPage ? "/service#top" : "/#home"} onClick={() => setMobileMenuOpen(false)} className="shrink-0 text-2xl font-bold tracking-wide text-foreground sm:text-3xl">
           Bonsa<span className="text-accent">.</span>
         </Link>
 
         <div className="hidden items-center gap-5 xl:flex">
           {navlinks.map((link) => (
-            <Link key={link.href} href={link.href} className="text-sm font-semibold text-foreground-400 transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
+            <Link key={link.href} href={link.href} className="text-sm text-foreground-400 transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
               {link.label}
             </Link>
           ))}
-          <Link href="/#contacts" className="rounded-xl bg-accent-gradient px-5 py-2.5 text-sm font-semibold text-background transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/20">
-            Contact me
+          <Link href={contactHref} className="h-9 rounded-xl bg-accent-gradient px-6 text-base font-semibold text-background transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/20 inline-flex items-center">
+            {contactLabel}
           </Link>
         </div>
 
         <button
           type="button"
           onClick={() => setMobileMenuOpen((open) => !open)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground-200 text-foreground transition hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent xl:hidden"
+          className="flex h-6 w-6 items-center justify-center rounded-full border border-foreground-200 text-foreground transition hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent xl:hidden"
           aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-navigation"
         >
-          {mobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          {mobileMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         </button>
       </nav>
 
-      <div id="mobile-navigation" className={`mx-auto max-w-6xl border-b border-foreground-100 bg-background/95 p-2 shadow-lg shadow-foreground/10 backdrop-blur-xl xl:hidden${mobileMenuOpen ? "" : " hidden"}`}>
+      <div id="mobile-navigation" className={`mx-auto h-9 max-w-6xl border-b border-foreground-100 bg-background/95 p-2 shadow-lg shadow-foreground/10 backdrop-blur-xl xl:hidden${mobileMenuOpen ? "" : " hidden"}`}>
         {navlinks.map((link) => (
-          <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)} className="block rounded-xl px-4 py-3 text-sm font-semibold text-foreground-300 transition-colors hover:bg-background-600 hover:text-accent">
+          <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)} className="block rounded-xl px-4 py-1.5 text-sm text-foreground-300 transition-colors hover:bg-background-600 hover:text-accent">
             {link.label}
           </Link>
         ))}
-        <Link href="/#contacts" onClick={() => setMobileMenuOpen(false)} className="mt-1 block rounded-xl bg-accent-gradient px-4 py-3 text-center text-sm font-semibold text-background">
-          Contact me
+        <Link href={contactHref} onClick={() => setMobileMenuOpen(false)} className="mt-1 block rounded-xl bg-accent-gradient px-4 py-1.5 text-center text-sm text-background">
+          {contactLabel}
         </Link>
       </div>
     </header>

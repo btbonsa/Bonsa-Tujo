@@ -29,20 +29,14 @@ export default async function BlogPage({ params }: BlogPageProps) {
       />
 
       <article className="relative z-10 mx-auto max-w-4xl">
-        <Link
-          href="/#blog"
-          className="group inline-flex items-center gap-2 rounded-full border border-foreground-200 bg-background/80 px-4 py-2.5 text-sm font-medium text-accent shadow-sm backdrop-blur transition hover:-translate-x-1 hover:border-accent/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          <span aria-hidden="true" className="transition group-hover:-translate-x-0.5">←</span>
-          Back to posts
-        </Link>
+  
 
         <header className="hero-enter pb-8 pt-10 sm:pb-10 sm:pt-16">
           <div className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent">
             {post.category}
           </div>
 
-          <h1 className="mt-6 max-w-4xl text-4xl font-light leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 max-w-4xl text-3xl font-light leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-5xl">
             {post.title}
             <span className="text-accent">.</span>
           </h1>
@@ -99,7 +93,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
               </p>
             </div>
             <Link
-              href="/#contact"
+              href="/#contacts"
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-button-gradient px-6 py-3 text-sm font-semibold text-background shadow-sm transition hover:gap-3 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               Get in touch <span aria-hidden="true">→</span>
