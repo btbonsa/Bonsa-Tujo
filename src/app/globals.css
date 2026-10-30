@@ -115,11 +115,20 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.55;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--duration-theme) ease,
     color var(--duration-theme) ease;
+}
+
+@media (min-width: 640px) {
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
 }
 
 @layer base {
@@ -186,11 +195,13 @@ body {
     transition: opacity 700ms var(--ease-out-expo),
       transform 700ms var(--ease-out-expo);
     transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
   }
 
   .reveal[data-visible="true"] {
     opacity: 1;
     transform: none;
+    will-change: auto;
   }
 
   /* Legacy class - kept for compatibility, consider migrating to hero-enter */
@@ -207,6 +218,7 @@ body {
 
 .animate-float {
   animation: float 6s ease-in-out infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -285,6 +297,7 @@ body {
   height: auto;
   object-fit: contain;
   transition: transform 500ms var(--ease-out-expo);
+  will-change: transform;
 }
 
 .hero-portrait-wrap:hover .hero-portrait-image {

@@ -18,32 +18,38 @@ export default function TypingAnimation({
   className = "",
 }: TypingAnimationProps) {
   const [currentWordIndex, setCurrentWordIndex] = useState(0)
-  const [currentText, setCurrentText] = useState("")
+  const [currentText, setCurrentText] = useState(() => words[0] ?? "")
   const [isDeleting, setIsDeleting] = useState(false)
 
   useEffect(() => {
-    const currentWord = words[currentWordIndex]
+    const currentWord = words[currentWordIndex] ?? ""
+    if (!currentWord) return
 
-    const timeout = setTimeout(
-      () => {
-        if (isDeleting) {
-          setCurrentText((prev) => prev.slice(0, -1))
-          if (currentText === "") {
-            setIsDeleting(false)
-            setCurrentWordIndex((prev) => (prev + 1) % words.length)
-          }
-        } else {
-          setCurrentText((prev) => currentWord.slice(0, prev.length + 1))
-          if (currentText === currentWord) {
-            setTimeout(() => setIsDeleting(true), pauseDuration)
-          }
+    const isComplete = currentText === currentWord
+    const isEmpty = currentText === ""
+
+    const timeout = window.setTimeout(() => {
+      if (isDeleting) {
+        if (isEmpty) {
+          setCurrentWordIndex((index) => (index + 1) % words.length)
+          setIsDeleting(false)
+          return
         }
-      },
-      isDeleting ? deletingSpeed : typingSpeed,
-    )
 
-    return () => clearTimeout(timeout)
-  }, [currentText, isDeleting, currentWordIndex, words, typingSpeed, deletingSpeed, pauseDuration])
+        setCurrentText((text) => text.slice(0, -1))
+        return
+      }
+
+      if (isComplete) {
+        setIsDeleting(true)
+        return
+      }
+
+      setCurrentText((text) => currentWord.slice(0, text.length + 1))
+    }, isDeleting ? deletingSpeed : isComplete ? pauseDuration : typingSpeed)
+
+    return () => window.clearTimeout(timeout)
+  }, [currentText, currentWordIndex, deletingSpeed, isDeleting, pauseDuration, typingSpeed, words])
 
   return (
     <span className={className}>

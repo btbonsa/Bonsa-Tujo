@@ -2,8 +2,8 @@
 
 import { useState, type FormEvent, type ReactNode } from "react"
 import { Share2 } from "lucide-react"
-import { FaGithub, FaLinkedinIn, FaTelegram, FaWhatsapp } from "react-icons/fa6"
 import { portfolio } from "../data/portfolio"
+import { iconMap } from "../data/icons"
 import SectionHeading from "./section-heading"
 
 function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
@@ -15,7 +15,7 @@ function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }
 }
 
 const FIELD =
-  "mt-2 w-full rounded-xl border border-foreground-200 bg-background px-4 text-lg font-normal text-foreground outline-none transition-all duration-300 placeholder:text-foreground-500 focus:border-accent focus:ring-2 focus:ring-accent/20 hover:border-accent/40 sm:text-base"
+  "mt-2 w-full rounded-xl border border-foreground-200 bg-background px-4 text-base font-normal text-foreground outline-none transition-all duration-300 placeholder:text-foreground-500 focus:border-accent focus:ring-2 focus:ring-accent/20 hover:border-accent/40"
 
 export default function Contacts() {
   const [status, setStatus] = useState("")
@@ -40,11 +40,13 @@ export default function Contacts() {
   }
 
   const socials = [
-    { label: "GitHub", href: portfolio.links.github, Icon: FaGithub },
-    { label: "LinkedIn", href: portfolio.links.linkedin, Icon: FaLinkedinIn },
-    { label: "WhatsApp", href: portfolio.links.whatsapp, Icon: FaWhatsapp },
-    { label: "Telegram", href: portfolio.links.telegram, Icon: FaTelegram },
+    { label: "GitHub", href: portfolio.links.github, iconKey: portfolio.icons.github },
+    { label: "LinkedIn", href: portfolio.links.linkedin, iconKey: portfolio.icons.linkedin },
+    { label: "WhatsApp", href: portfolio.links.whatsapp, iconKey: portfolio.icons.whatsapp },
+    { label: "Telegram", href: portfolio.links.telegram, iconKey: portfolio.icons.telegram },
   ]
+
+  const EmailIcon = iconMap[portfolio.icons.email]
 
   return (
     <section
@@ -63,10 +65,10 @@ export default function Contacts() {
           <Reveal>
             <form
               onSubmit={handleSubmit}
-              className="rounded-2xl border border-foreground-200 bg-background-600 p-5 shadow-sm sm:p-8"
+              className="rounded-2xl border border-foreground-200 bg-background p-5 shadow-sm sm:p-8"
             >
               <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-                <label className="block text-base font-semibold text-foreground-300 sm:text-sm">
+                <label className="block text-sm font-semibold text-foreground-300 sm:text-base">
                   Your name
                   <input
                     name="name"
@@ -77,7 +79,7 @@ export default function Contacts() {
                     placeholder="Name"
                   />
                 </label>
-                <label className="block text-base font-semibold text-foreground-300 sm:text-sm">
+                <label className="block text-sm font-semibold text-foreground-300 sm:text-base">
                   Email address
                   <input
                     name="email"
@@ -89,7 +91,7 @@ export default function Contacts() {
                   />
                 </label>
               </div>
-              <label className="mt-5 block text-base font-semibold text-foreground-300 sm:text-sm">
+              <label className="mt-5 block text-sm font-semibold text-foreground-300 sm:text-base">
                 Message
                 <textarea
                   name="message"
@@ -102,12 +104,12 @@ export default function Contacts() {
               <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="submit"
-                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent-gradient px-7 py-3 text-base font-semibold text-background transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/20 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:w-auto sm:text-sm"
+                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent-gradient px-7 py-3 text-sm font-semibold text-background transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/20 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:w-auto sm:text-base"
                 >
                   Send message
                 </button>
                 {status && (
-                  <p role="status" className="animate-fade-in text-base text-foreground-400 sm:text-sm">
+                  <p role="status" className="animate-fade-in text-sm text-foreground-400 sm:text-base">
                     {status}
                   </p>
                 )}
@@ -117,16 +119,17 @@ export default function Contacts() {
 
           <Reveal delay={100}>
             <aside className="space-y-4">
-              <div className="rounded-2xl border border-foreground-200 bg-background-600 p-5 sm:p-6">
-                <h3 className="text-xl font-semibold text-foreground sm:text-lg">Prefer email?</h3>
-                <p className="mt-2 text-base leading-6 text-foreground-400 sm:text-sm">
+              <div className="rounded-2xl border border-foreground-200 bg-background p-5 sm:p-6">
+                <h3 className="text-lg font-semibold text-foreground sm:text-xl">Prefer email?</h3>
+                <p className="mt-2 text-sm leading-6 text-foreground-400 sm:text-base">
                   You can also write to me directly.
                 </p>
                 {portfolio.links.email && (
                   <a
                     href={`mailto:${portfolio.links.email}`}
-                    className="mt-4 block break-all text-base font-semibold text-accent underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-base"
                   >
+                    {EmailIcon && <EmailIcon size={16} aria-hidden="true" />}
                     {portfolio.links.email}
                   </a>
                 )}
@@ -138,40 +141,33 @@ export default function Contacts() {
                     <Share2 size={18} aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-background sm:text-lg">Social media</h3>
-                    <p className="text-base text-background/70 sm:text-sm">Let&apos;s stay connected.</p>
+                    <p className="text-sm text-background/70 sm:text-base">Lets stay connected.</p>
                   </div>
                 </div>
 
-                <ul className="mt-5 space-y-1.5 border-t border-foreground-200 pt-4">
-                  {socials.map(({ label, href, Icon }) => {
-                    const content = (
-                      <>
-                        <span className="flex items-center gap-2.5">
-                          <Icon size={17} aria-hidden="true" />
-                          {label}
-                        </span>
-                      </>
-                    )
-
+                <ul className="mt-5 flex items-center gap-2 border-t border-foreground-200 pt-4">
+                  {socials.map(({ label, href, iconKey }) => {
+                    const Icon = iconMap[iconKey]
                     return (
                       <li key={label}>
-                        {href ? (
+                        {href && Icon ? (
                           <a
                             href={href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-between rounded-xl px-3 py-2.5 text-base font-medium text-background/80 transition hover:bg-background/10 hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background sm:text-sm"
+                            aria-label={label}
+                            className="flex h-10 w-10 items-center justify-center rounded-xl border border-background/15 text-background/80 transition hover:-translate-y-0.5 hover:border-background/35 hover:bg-background/10 hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background"
                           >
-                            {content}
+                            <Icon size={18} aria-hidden="true" />
                           </a>
                         ) : (
                           <span
                             aria-disabled="true"
+                            aria-label={`${label} is unavailable`}
                             title={`Add your ${label} URL in src/data/portfolio.tsx to enable this link`}
-                            className="flex cursor-not-allowed items-center justify-between rounded-xl px-3 py-2.5 text-base font-medium text-background/60 sm:text-sm"
+                            className="flex h-10 w-10 cursor-not-allowed items-center justify-center rounded-xl border border-background/10 text-background/40"
                           >
-                            {content}
+                            {Icon && <Icon size={18} aria-hidden="true" />}
                           </span>
                         )}
                       </li>

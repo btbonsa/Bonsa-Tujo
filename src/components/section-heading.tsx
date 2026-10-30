@@ -8,7 +8,7 @@ export default function SectionHeading({
   return (
     <div>
       {eyebrow && (
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent sm:text-base">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:text-sm">
 
           {eyebrow}
         </p>

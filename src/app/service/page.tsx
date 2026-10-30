@@ -63,7 +63,7 @@ export default function ServicesPage() {
               <Reveal delay={100}>
                 <h1
                   id="hero-heading"
-                  className="mt-8 max-w-4xl font-serif text-5xl font-medium leading-[1.02] tracking-[-0.045em] sm:text-7xl lg:text-[6.5rem]"
+                  className="mt-8 max-w-4xl font-serif text-4xl font-medium leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl"
                 >
                   Digital experiences
                   <br className="hidden sm:block" /> made to{" "}
@@ -73,7 +73,7 @@ export default function ServicesPage() {
 
               <Reveal delay={200}>
                 <div className="mt-8 flex max-w-3xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-                  <p className="max-w-xl text-base leading-7 text-[#625b53] sm:text-lg sm:leading-8">
+                  <p className="max-w-xl text-sm leading-6 text-[#625b53] sm:text-base sm:leading-7">
                     I design and build websites and digital products with care—from
                     the first sketch to the details that make the experience feel
                     effortless.
@@ -133,12 +133,12 @@ export default function ServicesPage() {
                 </p>
                 <h2
                   id="services-heading"
-                  className="mt-4 max-w-3xl font-serif text-4xl font-medium leading-tight tracking-tight sm:text-6xl"
+                  className="mt-4 max-w-3xl font-serif text-3xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl"
                 >
                   From first sketch to final launch.
                 </h2>
               </div>
-              <p className="max-w-sm text-base leading-7 text-[#625b53]">
+              <p className="max-w-sm text-sm leading-6 text-[#625b53] sm:text-base sm:leading-7">
                 Good work starts with understanding the problem. Then we make
                 something clear, useful, and distinctly yours.
               </p>
@@ -159,7 +159,7 @@ export default function ServicesPage() {
               </p>
               <h2
                 id="process-heading"
-                className="mt-4 font-serif text-4xl font-medium leading-tight tracking-tight sm:text-6xl"
+                className="mt-4 font-serif text-3xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl"
               >
                 Clear process. No surprises.
               </h2>
@@ -180,11 +180,11 @@ export default function ServicesPage() {
               </p>
               <h2
                 id="about-heading"
-                className="mt-4 max-w-2xl font-serif text-4xl font-medium leading-tight tracking-tight sm:text-6xl"
+                className="mt-4 max-w-2xl font-serif text-3xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl"
               >
                 Senior thinking, without the agency layers.
               </h2>
-              <p className="mt-6 max-w-xl text-base leading-8 text-[#625b53] sm:text-lg">
+              <p className="mt-6 max-w-xl text-sm leading-6 text-[#625b53] sm:text-base sm:leading-7">
                 You work directly with the person designing and building your
                 product. That means fewer handoffs, thoughtful technical choices,
                 and a close collaboration from our first conversation through
@@ -240,7 +240,7 @@ export default function ServicesPage() {
                 { value: "4", label: "Clear stages" },
               ].map(({ value, label }) => (
                 <li key={label}>
-                  <p className="font-serif text-3xl text-[#a84423] sm:text-5xl">{value}</p>
+                  <p className="font-serif text-2xl text-[#a84423] sm:text-4xl">{value}</p>
                   <p className="mt-2 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#71685f] sm:text-xs">
                     {label}
                   </p>
@@ -265,17 +265,17 @@ export default function ServicesPage() {
                 </p>
                 <h2
                   id="contact-heading"
-                  className="mt-4 max-w-3xl font-serif text-4xl font-medium leading-tight tracking-tight sm:text-6xl"
+                  className="mt-4 max-w-3xl font-serif text-3xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl"
                 >
                   Let&apos;s make it worth remembering.
                 </h2>
-                <p className="mt-5 max-w-xl text-base leading-7 text-white/85 sm:text-lg">
+                <p className="mt-5 max-w-xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
                   Tell me a little about what you&apos;re building. I&apos;ll get back to you
                   personally and we can talk through the next steps.
                 </p>
                 <a
                   href={`mailto:${portfolio.links.email}`}
-                  className={`mt-8 inline-flex items-center gap-3 break-all rounded-sm text-lg font-semibold underline decoration-white/50 underline-offset-8 transition hover:decoration-white sm:text-2xl ${FOCUS}`}
+                  className={`mt-8 inline-flex items-center gap-3 break-all rounded-sm text-base font-semibold underline decoration-white/50 underline-offset-8 transition hover:decoration-white sm:text-xl ${FOCUS}`}
                 >
                   <Mail size={20} aria-hidden="true" className="shrink-0" />
                   {portfolio.links.email}

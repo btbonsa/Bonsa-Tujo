@@ -21,7 +21,7 @@ const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 
 const LINK_BUTTON =
-  `inline-flex min-h-9 items-center gap-2 rounded-xl border border-foreground-200 px-4 py-2.5 text-base font-medium text-foreground-400 transition hover:border-accent/40 hover:text-accent ${FOCUS_RING}`
+  `inline-flex min-h-9 items-center gap-2 rounded-xl border border-foreground-200 px-4 py-2.5 text-sm font-medium text-foreground-400 transition hover:border-accent/40 hover:text-accent sm:text-base ${FOCUS_RING}`
 
 export default function Projects() {
   const [category, setCategory] = useState<Filter>("all")
@@ -41,12 +41,12 @@ export default function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-24 bg-background-600 px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28"
+      className="scroll-mt-24 bg-background px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28"
     >
       <div className="mx-auto max-w-4xl">
 
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p aria-live="polite" className="text-base text-foreground-400 sm:text-lg">
+          <p aria-live="polite" className="text-sm text-foreground-400 sm:text-base">
             <span className="font-semibold text-foreground">
               {filteredProjects.length.toString().padStart(2, "0")}
             </span>{" "}
@@ -56,7 +56,7 @@ export default function Projects() {
           <div
             role="group"
             aria-label="Filter projects by category"
-            className="flex flex-wrap items-center gap-2"
+            className="flex flex-wrap items-center gap-2 relative z-10"
           >
             {FILTERS.map((filter) => {
               const active = category === filter.value
@@ -66,7 +66,7 @@ export default function Projects() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => selectCategory(filter.value)}
-                  className={`rounded-xl border px-5 py-1.5 text-sm h-8 font-medium transition ${FOCUS_RING} ${
+                  className={`rounded-xl border px-5 py-1.5 text-sm h-8 font-medium transition cursor-pointer ${FOCUS_RING} ${
                     active
                       ? "border-accent bg-accent text-background"
                       : "border-foreground-200 bg-background text-foreground-400 hover:border-accent/40 hover:text-accent"
@@ -115,7 +115,7 @@ export default function Projects() {
                   Math.min(count + PROJECTS_PER_PAGE, filteredProjects.length),
                 )
               }
-              className={`inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-background-600 px-6 py-3 text-sm font-semibold text-foreground shadow-sm transition motion-safe:hover:-translate-y-0.5 hover:bg-button hover:text-background hover:shadow-lg hover:shadow-accent/20 ${FOCUS_RING}`}
+              className={`inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-background px-6 py-3 text-sm font-semibold text-foreground shadow-sm transition motion-safe:hover:-translate-y-0.5 hover:bg-button hover:text-background hover:shadow-lg hover:shadow-accent/20 ${FOCUS_RING}`}
             >
               More projects
               <span aria-hidden="true">↓</span>
@@ -154,7 +154,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           ) : (
             <div
               aria-hidden="true"
-              className="flex h-full w-full items-center justify-center bg-background-500 text-7xl font-bold text-accent/50"
+              className="flex h-full w-full items-center justify-center bg-background text-5xl font-bold text-accent/50 sm:text-7xl"
             >
               {project.title.slice(0, 1).toUpperCase()}
             </div>
@@ -163,11 +163,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
         <div className="flex min-h-full flex-col justify-between rounded-xl border border-foreground-200 bg-background p-5 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-accent/60 group-hover:shadow-xl group-hover:shadow-accent/[0.08] sm:p-6">
           <div>
-            <h3 className="text-xl font-bold leading-snug text-foreground sm:text-2xl">
+            <h3 className="text-lg font-bold leading-snug text-foreground sm:text-xl">
               {project.title}
             </h3>
             {description && (
-              <p className="mt-4 text-base leading-7 text-foreground-400 sm:text-md sm:leading-8">
+              <p className="mt-4 text-sm leading-6 text-foreground-400 sm:text-base sm:leading-7">
                 {description}
               </p>
             )}

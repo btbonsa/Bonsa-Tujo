@@ -17,6 +17,15 @@ type Portfolio = {
     whatsapp: string;
     telegram: string;
     email: string;
+    phone: string;
+  };
+  icons: {
+    github: string;
+    linkedin: string;
+    whatsapp: string;
+    telegram: string;
+    email: string;
+    phone: string;
   };
   skills: SkillGroups;
 };
@@ -32,10 +41,19 @@ export const portfolio: Portfolio = {
     github: "https://github.com/btbonsa",
     linkedin: "https://www.linkedin.com/in/bonsa-tujo-640069347/",
     whatsapp: "https://wa.me/251945198348",
-    telegram: "",
+    telegram: "https://t.me/Bnasssss",
     email: "btbonsa@gmail.com",
+    phone: "+251945198348",
   },
 
+  icons: {
+    github: "github",
+    linkedin: "linkedin",
+    whatsapp: "whatsapp",
+    telegram: "telegram",
+    email: "email",
+    phone: "phone",
+  },
 
   skills: {
     Frontend: [],

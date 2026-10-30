@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
         hostname: "res.cloudinary.com",
         pathname: "/jdlwtfgh/**",
       },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+        pathname: "/bonzqsnp/**",
+      },
     ],
   },
   turbopack: {

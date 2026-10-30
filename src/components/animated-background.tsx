@@ -37,17 +37,21 @@ export default function AnimatedBackground() {
     let height = 0
     let dpr = 1
     let isVisible = true
+    let connectionDistance = 145
+    let lastRenderTime = 0
+    const isMobile = window.innerWidth < 768
+    const renderInterval = isMobile ? 33 : 16
 
     const PARTICLE_COLOR = "0, 132, 202"
-    const CONNECTION_DISTANCE = 145
 
     const getParticleCount = () => {
       const area = width * height
-      const density = window.innerWidth < 768 ? 35000 : 22000
+      const isMobile = window.innerWidth < 768
+      const density = isMobile ? 50000 : 22000
 
       return Math.min(
-        75,
-        Math.max(18, Math.floor(area / density))
+        isMobile ? 40 : 75,
+        Math.max(isMobile ? 12 : 18, Math.floor(area / density))
       )
     }
 
@@ -71,6 +75,7 @@ export default function AnimatedBackground() {
       width = window.innerWidth
       height = window.innerHeight
       dpr = Math.min(window.devicePixelRatio || 1, 2)
+      connectionDistance = width < 768 ? 100 : 145
 
       canvas.width = width * dpr
       canvas.height = height * dpr
@@ -94,10 +99,7 @@ export default function AnimatedBackground() {
       )
 
       ctx.fillStyle = `rgba(${PARTICLE_COLOR}, ${particle.alpha})`
-      ctx.shadowBlur = 12
-      ctx.shadowColor = `rgba(${PARTICLE_COLOR}, 0.5)`
       ctx.fill()
-      ctx.shadowBlur = 0
     }
 
     const drawConnections = () => {
@@ -110,11 +112,11 @@ export default function AnimatedBackground() {
           const dy = a.y - b.y
           const distanceSquared = dx * dx + dy * dy
 
-          if (distanceSquared > CONNECTION_DISTANCE ** 2) continue
+          if (distanceSquared > connectionDistance ** 2) continue
 
           const distance = Math.sqrt(distanceSquared)
           const opacity = 0.13 * (
-            1 - distance / CONNECTION_DISTANCE
+            1 - distance / connectionDistance
           )
 
           ctx.beginPath()
@@ -154,15 +156,21 @@ export default function AnimatedBackground() {
       })
     }
 
-    const render = () => {
+    const render = (timestamp: number) => {
       if (!isVisible || prefersReducedMotion.matches) return
 
-      ctx.clearRect(0, 0, width, height)
+      const elapsed = timestamp - lastRenderTime
 
-      updateParticles()
-      drawConnections()
+      if (elapsed >= renderInterval) {
+        lastRenderTime = timestamp - (elapsed % renderInterval)
 
-      particles.forEach(drawParticle)
+        ctx.clearRect(0, 0, width, height)
+
+        updateParticles()
+        drawConnections()
+
+        particles.forEach(drawParticle)
+      }
 
       animationFrame = requestAnimationFrame(render)
     }
@@ -183,7 +191,7 @@ export default function AnimatedBackground() {
       cancelAnimationFrame(animationFrame)
 
       if (isVisible && !prefersReducedMotion.matches) {
-        render()
+        animationFrame = requestAnimationFrame(render)
       }
     }
 
@@ -193,14 +201,14 @@ export default function AnimatedBackground() {
       if (prefersReducedMotion.matches) {
         ctx.clearRect(0, 0, width, height)
       } else if (isVisible) {
-        render()
+        animationFrame = requestAnimationFrame(render)
       }
     }
 
     resizeCanvas()
 
     if (!prefersReducedMotion.matches) {
-      render()
+      animationFrame = requestAnimationFrame(render)
     }
 
     window.addEventListener("resize", resizeCanvas)
@@ -243,6 +251,7 @@ export default function AnimatedBackground() {
         h-full w-full
         opacity-50
       "
+      style={{ contentVisibility: 'auto', willChange: 'transform' }}
     />
   )
 }

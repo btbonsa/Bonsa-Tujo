@@ -261,7 +261,7 @@ function ServiceCard({
           <span
             aria-hidden="true"
             className="
-              text-3xl font-light tabular-nums
+              text-2xl font-light tabular-nums sm:text-3xl
               text-white/55
               transition-colors duration-300
               group-hover:text-white
@@ -274,9 +274,9 @@ function ServiceCard({
         {/* Content */}
         <h3
           className="
-            relative mt-6 text-xl font-bold
+            relative mt-6 text-lg font-bold
             leading-snug tracking-tight
-            text-white sm:text-2xl
+            text-white sm:text-xl
           "
         >
           {title}
@@ -299,11 +299,11 @@ function ServiceCard({
               key={feature}
               className="
                 flex items-start gap-3
-                text-sm font-medium leading-6
+                text-xs font-medium leading-5
                 text-white
                 transition-transform duration-300
                 hover:translate-x-1
-                sm:text-base
+                sm:text-sm sm:leading-6
               "
             >
               <span
@@ -403,13 +403,13 @@ export function ProcessTimeline() {
           <Reveal delay={index * 100} className="h-full">
             <div className="group h-full py-6 transition-transform duration-300 hover:-translate-y-1 md:px-5 md:py-2 md:first:pl-0">
               <div className="flex items-center justify-between">
-                <span className="font-serif text-4xl italic text-[#e18a60]">
+                <span className="font-serif text-3xl italic text-[#e18a60] sm:text-4xl">
                   0{index + 1}
                 </span>
                 <Icon size={20} strokeWidth={1.7} className="text-white/55 transition-colors group-hover:text-[#e18a60]" aria-hidden="true" />
               </div>
-              <h3 className="mt-8 font-serif text-2xl text-white">{title}</h3>
-              <p className="mt-3 text-sm leading-7 text-white/65 sm:text-base">{text}</p>
+              <h3 className="mt-8 font-serif text-xl text-white sm:text-2xl">{title}</h3>
+              <p className="mt-3 text-xs leading-6 text-white/65 sm:text-sm sm:leading-7">{text}</p>
             </div>
           </Reveal>
         </li>
@@ -429,7 +429,7 @@ export function CtaCard() {
         className="
           relative overflow-hidden rounded-3xl
           border border-accent/20
-          bg-background-500
+          bg-background
           px-6 py-12 text-center
           shadow-xl shadow-accent/5
           sm:px-12 sm:py-16
@@ -467,9 +467,9 @@ export function CtaCard() {
           <h2
             className="
               mx-auto mt-4 max-w-2xl
-              text-3xl font-bold leading-tight
+              text-2xl font-bold leading-tight
               tracking-tight text-foreground
-              sm:text-4xl lg:text-5xl
+              sm:text-3xl lg:text-4xl
             "
           >
             Have an idea? Let&apos;s build it.
@@ -478,9 +478,9 @@ export function CtaCard() {
           <p
             className="
               mx-auto mt-5 max-w-xl
-              text-base leading-7
+              text-sm leading-6
               text-foreground-400
-              sm:text-lg sm:leading-8
+              sm:text-base sm:leading-7
             "
           >
             Tell me what you have in mind. I&apos;ll get back to you with a

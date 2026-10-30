@@ -43,8 +43,8 @@ export default function Navbar() {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 motion-reduce:transition-none ${visible ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0"}`}
       suppressHydrationWarning
     >
-      <nav aria-label="Main navigation" className="mx-auto flex max-w-6xl items-center justify-between border-b border-foreground-100 bg-background/90 px-5 py-4 shadow-sm shadow-foreground/[0.03] backdrop-blur-xl sm:px-8">
-        <Link href={isServicesPage ? "/service#top" : "/#home"} onClick={() => setMobileMenuOpen(false)} className="shrink-0 text-2xl font-bold tracking-wide text-foreground sm:text-3xl">
+      <nav aria-label="Main navigation" className="mx-auto flex max-w-6xl items-center justify-between border-b border-foreground-100 bg-background px-5 py-4 shadow-sm shadow-foreground/[0.03] sm:px-8">
+        <Link href={isServicesPage ? "/service#top" : "/#home"} onClick={() => setMobileMenuOpen(false)} className="shrink-0 text-xl font-bold tracking-wide text-foreground sm:text-2xl">
           Bonsa<span className="text-accent">.</span>
         </Link>
 
@@ -54,7 +54,7 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link href={contactHref} className="h-9 rounded-xl bg-accent-gradient px-6 text-base font-semibold text-background transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/20 inline-flex items-center">
+          <Link href={contactHref} className="inline-flex h-9 items-center rounded-xl bg-accent-gradient px-6 text-sm font-semibold text-background transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/20">
             {contactLabel}
           </Link>
         </div>
@@ -71,9 +71,12 @@ export default function Navbar() {
         </button>
       </nav>
 
-      <div id="mobile-navigation" className={`mx-auto h-9 max-w-6xl border-b border-foreground-100 bg-background/95 p-2 shadow-lg shadow-foreground/10 backdrop-blur-xl xl:hidden${mobileMenuOpen ? "" : " hidden"}`}>
+      <div
+        id="mobile-navigation"
+        className={`mx-auto max-w-6xl border-b border-foreground-100 bg-background p-2 shadow-lg shadow-foreground/10 xl:hidden${mobileMenuOpen ? "" : " hidden"}`}
+      >
         {navlinks.map((link) => (
-          <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)} className="block rounded-xl px-4 py-1.5 text-sm text-foreground-300 transition-colors hover:bg-background-600 hover:text-accent">
+          <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)} className="block rounded-xl px-4 py-1.5 text-sm text-foreground-300 transition-colors hover:bg-background hover:text-accent">
             {link.label}
           </Link>
         ))}

@@ -46,13 +46,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </span>
           </div>
 
-          <h1 className="mt-5 max-w-4xl text-4xl font-light leading-tight tracking-tight text-[#282532] sm:text-5xl lg:text-7xl">
+          <h1 className="mt-5 max-w-4xl text-3xl font-light leading-tight tracking-tight text-[#282532] sm:text-4xl lg:text-6xl">
             {project.title}
             <span className="ml-2 text-[#695aa6]">.</span>
           </h1>
 
           {project.description.trim() && (
-            <p className="mt-5 max-w-3xl text-base leading-8 text-[#777481] sm:text-lg sm:leading-9">
+            <p className="mt-5 max-w-3xl text-sm leading-6 text-[#777481] sm:text-base sm:leading-7">
               {project.description}
             </p>
           )}
@@ -98,7 +98,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             />
           ) : (
             <div className="relative z-0 flex aspect-video items-center justify-center">
-              <span className="text-8xl font-light text-[#695aa6]/40">
+              <span className="text-6xl font-light text-[#695aa6]/40 sm:text-8xl">
                 {project.title.slice(0, 1).toUpperCase()}
               </span>
             </div>
@@ -124,7 +124,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
               <h2
                 id="technologies-heading"
-                className="text-2xl font-semibold tracking-tight text-[#282532] sm:text-3xl"
+                className="text-xl font-semibold tracking-tight text-[#282532] sm:text-2xl"
               >
                 Tools & technologies
               </h2>
@@ -152,7 +152,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {/* Project actions */}
         {(project.demo || project.repo) && (
           <section className="animate-[fadeInUp_1s_ease-out_both] mt-10 border-t border-[#e9e7ef] pt-8 sm:mt-14 sm:pt-10">
-            <p className="text-sm text-[#777481]">
+            <p className="text-xs text-[#777481] sm:text-sm">
               Want to explore how it works?
             </p>
 

@@ -36,16 +36,16 @@ export default async function BlogPage({ params }: BlogPageProps) {
             {post.category}
           </div>
 
-          <h1 className="mt-6 max-w-4xl text-3xl font-light leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-5xl">
+          <h1 className="mt-6 max-w-4xl text-2xl font-light leading-[1.15] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             {post.title}
             <span className="text-accent">.</span>
           </h1>
 
-          <p className="mt-6 max-w-3xl text-base leading-8 text-foreground-400 sm:text-lg sm:leading-9">
+          <p className="mt-6 max-w-3xl text-sm leading-6 text-foreground-400 sm:text-base sm:leading-7">
             {post.excerpt}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-foreground-200 pt-6 text-sm text-foreground-400">
+          <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-foreground-200 pt-6 text-xs text-foreground-400 sm:text-sm">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-sm font-semibold text-background">
                 BT
@@ -60,7 +60,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
           </div>
         </header>
 
-        <div className="hero-enter group overflow-hidden rounded-2xl border border-foreground-200 bg-background-500 shadow-[0_20px_70px_-30px_rgba(0,0,0,0.25)] [animation-delay:120ms] sm:rounded-3xl">
+        <div className="hero-enter group overflow-hidden rounded-2xl border border-foreground-200 bg-background shadow-[0_20px_70px_-30px_rgba(0,0,0,0.25)] [animation-delay:120ms] sm:rounded-3xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={post.cover}
@@ -76,8 +76,8 @@ export default async function BlogPage({ params }: BlogPageProps) {
               key={`${index}-${paragraph.slice(0, 20)}`}
               className={
                 index === 0
-                  ? "text-lg leading-8 text-foreground sm:text-xl sm:leading-9 first-letter:float-left first-letter:mr-3 first-letter:text-6xl first-letter:font-light first-letter:leading-[0.9] first-letter:text-accent"
-                  : "text-base leading-8 text-foreground-400 sm:text-lg sm:leading-9"
+                  ? "text-base leading-7 text-foreground sm:text-lg sm:leading-8 first-letter:float-left first-letter:mr-3 first-letter:text-5xl first-letter:font-light first-letter:leading-[0.9] first-letter:text-accent sm:first-letter:text-6xl"
+                  : "text-sm leading-7 text-foreground-400 sm:text-base sm:leading-8"
               }
             >
               {paragraph}
@@ -85,7 +85,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
           ))}
 
           {/* Footer card */}
-          <div className="mt-12 flex flex-col gap-5 rounded-2xl border border-foreground-200 bg-background-500 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="mt-12 flex flex-col gap-5 rounded-2xl border border-foreground-200 bg-background p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
               <p className="text-sm font-semibold uppercase tracking-widest text-accent">Thanks for reading</p>
               <p className="mt-2 text-foreground-400">

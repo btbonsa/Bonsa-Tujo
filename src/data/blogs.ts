@@ -18,4 +18,5 @@ export const blogPosts: BlogPost[] = [
       "This is an MVP for a delivery app. React Native is an excellent framework for building mobile apps with a resilient, interactive UI, and Supabase simplifies authentication, including handling subscriptions. You can easily configure an SMTP email provider in Supabase and use it to send OTP codes, email confirmations, and more.",
     ],
   },
+  
 ]

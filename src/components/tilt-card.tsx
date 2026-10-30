@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, type ReactNode, type MouseEvent } from "react"
+import { useRef, useState, useEffect, type ReactNode, type MouseEvent } from "react"
 
 type TiltCardProps = {
   children: ReactNode
@@ -11,9 +11,20 @@ type TiltCardProps = {
 export default function TiltCard({ children, className = "", maxTilt = 10 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [transform, setTransform] = useState("")
+  const [isMobile, setIsMobile] = useState(true)
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768)
+    }
+
+    checkMobile()
+    window.addEventListener("resize", checkMobile)
+    return () => window.removeEventListener("resize", checkMobile)
+  }, [])
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return
+    if (!ref.current || isMobile) return
 
     const rect = ref.current.getBoundingClientRect()
     const x = e.clientX - rect.left
@@ -29,6 +40,7 @@ export default function TiltCard({ children, className = "", maxTilt = 10 }: Til
   }
 
   const handleMouseLeave = () => {
+    if (isMobile) return
     setTransform("perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)")
   }
 
@@ -38,7 +50,7 @@ export default function TiltCard({ children, className = "", maxTilt = 10 }: Til
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={`transition-transform duration-200 ease-out ${className}`}
-      style={{ transform }}
+      style={{ transform, pointerEvents: isMobile ? 'none' : 'auto' }}
     >
       {children}
     </div>

@@ -1,52 +1,41 @@
-import { Suspense } from "react"
-import { io } from "next/cache"
-import { BriefcaseBusiness, Code2, Mail } from "lucide-react"
-import { portfolio } from "../data/portfolio"
+"use client"
 
-const socialLinks = [
-  { label: "GitHub", href: portfolio.links.github, Icon: Code2 },
-  { label: "LinkedIn", href: portfolio.links.linkedin, Icon: BriefcaseBusiness },
-].filter((link) => link.href)
+import { useState, useEffect, useRef } from "react"
+import { portfolio } from "../data/portfolio"
+import { iconMap } from "../data/icons"
 
 export default function Footer() {
-  return (
-    <footer className="border-foreground-200 bg-background-600 px-5 py-8 sm:px-8">
-      <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
-        <div>
+  const [currentYear, setCurrentYear] = useState(2026)
+  const isMounted = useRef(false)
 
-          <p className="mt-1 text-base text-foreground-300 sm:text-sm">
-            © <Suspense fallback="2026"><CurrentYear /></Suspense> Bonsa Tujo. All rights reserved.
+  useEffect(() => {
+    if (!isMounted.current) {
+      isMounted.current = true
+      setCurrentYear(new Date().getFullYear())
+    }
+  }, [])
+
+  const PhoneIcon = iconMap[portfolio.icons.phone]
+
+  return (
+    <footer className="border-t border-foreground-200 bg-background px-5 py-8 sm:px-8">
+      <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
+        <div className="order-2 sm:order-1">
+          <p className="text-sm text-foreground-300 sm:text-base">
+            © {currentYear} Bonsa Tujo. All rights reserved.
           </p>
         </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        {portfolio.links.phone && PhoneIcon && (
           <a
-            href={`mailto:${portfolio.links.email}`}
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-foreground-200 px-4 text-base font-semibold text-foreground-300 transition hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
+            href={`tel:${portfolio.links.phone}`}
+            className="order-1 sm:order-2 inline-flex min-h-10 items-center gap-2 rounded-full border border-foreground-200 px-4 text-sm font-semibold text-foreground-300 transition hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-base"
           >
-            <Mail size={16} aria-hidden="true" />
-            {portfolio.links.email}
+            <PhoneIcon size={16} aria-hidden="true" />
+            <span className="hidden sm:inline">{portfolio.links.phone}</span>
+            <span className="sm:hidden">Call</span>
           </a>
-          {socialLinks.map(({ label, href, Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={label}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-foreground-200 text-foreground-400 transition hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <Icon size={18} aria-hidden="true" />
-            </a>
-          ))}
-        </div>
+        )}
       </div>
     </footer>
   )
-}
-
-
-async function CurrentYear() {
-  await io()
-  return new Date().getFullYear()
 }
