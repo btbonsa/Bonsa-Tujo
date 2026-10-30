@@ -50,7 +50,7 @@ export default function TiltCard({ children, className = "", maxTilt = 10 }: Til
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={`transition-transform duration-200 ease-out ${className}`}
-      style={{ transform, pointerEvents: isMobile ? 'none' : 'auto' }}
+      style={{ transform }}
     >
       {children}
     </div>
