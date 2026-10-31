@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Send } from "lucide-react"
+import { Send, Download } from "lucide-react"
 import { portfolio } from "../data/portfolio"
 import { iconMap } from "../data/icons"
 
@@ -70,15 +70,31 @@ export default function Hero() {
         {/* Mobile Layout: Top section with name, typing */}
         <div className="mb-8 md:hidden">
           <header className="hero-enter [animation-delay:160ms]">
-            <h1
-              id="home-heading"
-              className="text-3xl font-bold leading-tight tracking-[-0.025em] text-foreground"
-            >
-              {NAME}
-            </h1>
-            <p className="mt-3 min-h-7 text-sm font-medium tracking-[-0.01em] text-accent sm:text-base">
-              <TypingAnimation words={TITLES} className="text-accent" />
-            </p>
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h1
+                  id="home-heading"
+                  className="text-3xl font-bold leading-tight tracking-[-0.025em] text-foreground"
+                >
+                  {NAME}
+                </h1>
+                <p className="mt-3 min-h-7 text-sm font-medium tracking-[-0.01em] text-accent sm:text-base">
+                  <TypingAnimation words={TITLES} className="text-accent" />
+                </p>
+              </div>
+              <a
+                href="/Bonsa Tujo cv .pdf"
+                download
+                className={`group inline-flex h-9 items-center gap-2 rounded-full bg-button-gradient px-5 py-3 text-sm text-background shadow-lg shadow-foreground/10 transition-all duration-300 hover:-translate-y-0.5 hover:scale-102 hover:shadow-xl hover:shadow-accent/15 ${FOCUS_RING}`}
+              >
+                <Download
+                  size={16}
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 text-sm"
+                />
+                CV
+              </a>
+            </div>
           </header>
         </div>
 
@@ -120,17 +136,17 @@ export default function Hero() {
               />
               <div className="relative z-10 -mt-8 px-1">
                 <div className="relative overflow-hidden rounded-[1.6rem]">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                />
-                <Image
-                  src={profile}
-                  alt="Portrait illustration of Bonsa Tujo"
-                  priority
-                  sizes="(max-width: 767px) 48vw, 352px"
-                  className="hero-portrait-image h-auto w-full rounded-[1.6rem] mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.02]"
-                />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  />
+                  <Image
+                    src={profile}
+                    alt="Portrait illustration of Bonsa Tujo"
+                    priority
+                    sizes="(max-width: 767px) 48vw, 352px"
+                    className="hero-portrait-image h-auto w-full rounded-[1.6rem] mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
                 </div>
               </div>
               <div
@@ -163,15 +179,31 @@ export default function Hero() {
           {/* Text Content - Hidden on mobile (shown above), Right on desktop */}
           <div className="order-1 min-w-0 md:order-2 hidden md:block">
             <header className="hero-enter [animation-delay:160ms]">
-              <h1
-                id="home-heading"
-                className="text-4xl font-bold leading-tight tracking-[-0.025em] text-foreground lg:text-5xl"
-              >
-                {NAME}
-              </h1>
-              <p className="mt-3 min-h-7 text-base font-medium tracking-[-0.01em] text-accent lg:text-lg">
-                <TypingAnimation words={TITLES} className="text-accent" />
-              </p>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h1
+                    id="home-heading"
+                    className="text-4xl font-bold leading-tight tracking-[-0.025em] text-foreground lg:text-5xl"
+                  >
+                    {NAME}
+                  </h1>
+                  <p className="mt-3 min-h-7 text-base font-medium tracking-[-0.01em] text-accent lg:text-lg">
+                    <TypingAnimation words={TITLES} className="text-accent" />
+                  </p>
+                </div>
+                <a
+                  href="/Bonsa Tujo cv .pdf"
+                  download
+                  className={`group inline-flex h-9 items-center gap-2 rounded-full bg-button-gradient px-5 py-3 text-sm text-background shadow-lg shadow-foreground/10 transition-all duration-300 hover:-translate-y-0.5 hover:scale-102 hover:shadow-xl hover:shadow-accent/15 ${FOCUS_RING}`}
+                >
+                  <Download
+                    size={16}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 text-sm"
+                  />
+                  CV
+                </a>
+              </div>
             </header>
 
             <div className="hero-enter mt-6 max-w-2xl space-y-3 text-[0.9375rem] leading-6 text-foreground-400 lg:text-base lg:leading-7 [animation-delay:240ms]">
@@ -203,19 +235,18 @@ export default function Hero() {
                   )
                 })}
               </div>
-                  {portfolio.links.phone && (() => {
-                    const PhoneIcon = iconMap[portfolio.icons.phone]
-                    return PhoneIcon ? (
-                      <a
-                        href={`tel:${portfolio.links.phone}`}
-                        className="inline-flex h-9 items-center gap-2 rounded-full border border-foreground-200 px-4 text-sm font-semibold text-foreground-300 transition hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-base"
-                      >
-                        <PhoneIcon size={16} aria-hidden="true" />
-                        <span className="hidden sm:inline">{portfolio.links.phone}</span>
-                        <span className="sm:hidden">Call</span>
-                      </a>
-                    ) : null
-                  })()}
+              {portfolio.links.phone && (() => {
+                const PhoneIcon = iconMap[portfolio.icons.phone]
+                return PhoneIcon ? (
+                  <a
+                    href={`tel:${portfolio.links.phone}`}
+                    className="inline-flex h-9 items-center gap-2 rounded-full border border-foreground-200 px-4 text-sm font-semibold text-foreground-300 transition hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-base"
+                  >
+                    <PhoneIcon size={16} aria-hidden="true" />
+                    <span className="hidden sm:inline">{portfolio.links.phone}</span>
+                  </a>
+                ) : null
+              })()}
               <Link
                 href="/service"
                 className={`group inline-flex h-9 items-center gap-2 rounded-full bg-button-gradient px-5 py-3 text-sm text-background shadow-lg shadow-foreground/10 transition-all duration-300 hover:-translate-y-0.5 hover:scale-102 hover:shadow-xl hover:shadow-accent/15 ${FOCUS_RING}`}
@@ -242,7 +273,6 @@ export default function Hero() {
         <div className="hero-enter mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 [animation-delay:320ms] md:hidden">
           <div className="flex items-center gap-2">
             {Object.entries(portfolio.links).map(([key, href]) => {
-              if (key === 'email' || key === 'phone') return null
               const iconKey = portfolio.icons[key as keyof typeof portfolio.icons]
               const Icon = iconMap[iconKey]
               if (!href || !Icon) return null
@@ -250,9 +280,9 @@ export default function Hero() {
               return (
                 <a
                   key={key}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={key === 'phone' ? `tel:${href}` : key === 'email' ? `mailto:${href}` : href}
+                  target={key === 'phone' || key === 'email' ? undefined : "_blank"}
+                  rel={key === 'phone' || key === 'email' ? undefined : "noopener noreferrer"}
                   aria-label={label}
                   className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-foreground-200 bg-background/60 text-foreground backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent ${FOCUS_RING}`}
                 >
@@ -261,19 +291,6 @@ export default function Hero() {
               )
             })}
           </div>
-                  {portfolio.links.phone && (() => {
-                    const PhoneIcon = iconMap[portfolio.icons.phone]
-                    return PhoneIcon ? (
-                      <a
-                        href={`tel:${portfolio.links.phone}`}
-                        className="inline-flex h-9 items-center gap-2 rounded-full border border-foreground-200 px-4 text-sm font-semibold text-foreground-300 transition hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-base"
-                      >
-                        <PhoneIcon size={16} aria-hidden="true" />
-                        <span className="hidden sm:inline">{portfolio.links.phone}</span>
-                        <span className="sm:hidden">Call</span>
-                      </a>
-                    ) : null
-                  })()}
           <Link
             href="/service"
             className={`group inline-flex h-9 items-center gap-2 rounded-full bg-button-gradient px-5 py-3 text-sm text-background shadow-lg shadow-foreground/10 transition-all duration-300 hover:-translate-y-0.5 hover:scale-102 hover:shadow-xl hover:shadow-accent/15 ${FOCUS_RING}`}
