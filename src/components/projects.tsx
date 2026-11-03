@@ -56,7 +56,7 @@ export default function Projects() {
           <div
             role="group"
             aria-label="Filter projects by category"
-            className="flex flex-wrap items-center gap-2 relative z-10"
+            className="flex flex-wrap items-center gap-1 relative z-10"
           >
             {FILTERS.map((filter) => {
               const active = category === filter.value
@@ -66,7 +66,7 @@ export default function Projects() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => selectCategory(filter.value)}
-                  className={`rounded-xl border px-5 py-1.5 text-sm h-8 font-medium transition cursor-pointer ${FOCUS_RING} ${
+                  className={`rounded-xl border px-3 py-0.7 text-xs h-6 font-medium transition cursor-pointer ${FOCUS_RING} ${
                     active
                       ? "border-accent bg-accent text-background"
                       : "border-foreground-200 bg-background text-foreground-400 hover:border-accent/40 hover:text-accent"
