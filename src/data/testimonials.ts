@@ -15,11 +15,11 @@ export const testimonials: Testimonial[] = [
     avatar:"https://res.cloudinary.com/bonzqsnp/image/upload/v1793388641/hailu.png"
   },
   {
-    name: "Natinael ",
+    name: "Natinael Dereje ",
     role: "CEO of Logos institution of technology ",
     company: "Logos institution of technology",
     quote: "I would like to express my sincere appreciation for your excellent work in developing our student registration management system.Your effort, creativity, technical skills, and commitment to delivering this system are truly appreciated. The system is an important step toward improving our institution's registration process, organizing student information, and making our administrative work more efficient.I appreciate your professionalism and the time you invested in bringing this project to life. I look forward to seeing further improvements, innovations, and continued collaboration in the future.Thank you, Bonsa Tujo, for your outstanding work. Keep up the great work!",
-    avatar: "https://res.cloudinary.com/dzqma6sfk/image/upload/v1793737469/nati_c2gbxp.png"
+    avatar: "https://res.cloudinary.com/dzqma6sfk/image/upload/v1794342136/Untitled_design_sbpbid.png"
   }
 
 ]

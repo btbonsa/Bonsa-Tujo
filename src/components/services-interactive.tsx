@@ -432,7 +432,7 @@ export function CtaCard() {
           bg-background
           px-6 py-12 text-center
           shadow-xl shadow-accent/5
-          sm:px-12 sm:py-16
+          sm:px-12 sm:py-12
         "
       >
         {/* Decorative gradients */}

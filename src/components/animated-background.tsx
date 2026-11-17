@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect, useRef } from "react"
@@ -12,46 +11,48 @@ type Particle = {
   alpha: number
 }
 
+const FALLBACK_RGB = "0, 132, 202"
+const MOUSE_RADIUS = 150
+
+/** Reads the theme accent (--accent-rgb, e.g. "0 132 202") as "r, g, b". */
+function readAccentRgb() {
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue("--accent-rgb")
+    .trim()
+  const normalized = raw.replace(/[\s,]+/g, ", ")
+  return /^\d{1,3}(, \d{1,3}){2}$/.test(normalized) ? normalized : FALLBACK_RGB
+}
+
 export default function AnimatedBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
     const ctx = canvas?.getContext("2d")
-
     if (!canvas || !ctx) return
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    )
-
-    const mouse = {
-      x: -1000,
-      y: -1000,
-      radius: 150,
-    }
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const mouse = { x: -1000, y: -1000 }
 
     let particles: Particle[] = []
-    let animationFrame = 0
+    let frame = 0
     let width = 0
     let height = 0
-    let dpr = 1
-    let isVisible = true
+    let isVisible = !document.hidden
     let connectionDistance = 145
-    let lastRenderTime = 0
-    const isMobile = window.innerWidth < 768
-    const renderInterval = isMobile ? 33 : 16
+    let lastRender = 0
+    let resizeTimer = 0
+    let color = readAccentRgb()
 
-    const PARTICLE_COLOR = "0, 132, 202"
+    const isMobile = () => window.innerWidth < 768
+    const renderInterval = () => (isMobile() ? 33 : 16)
 
-    const getParticleCount = () => {
-      const area = width * height
-      const isMobile = window.innerWidth < 768
-      const density = isMobile ? 50000 : 22000
-
+    const particleCount = () => {
+      const mobile = isMobile()
+      const density = mobile ? 50000 : 22000
       return Math.min(
-        isMobile ? 40 : 75,
-        Math.max(isMobile ? 12 : 18, Math.floor(area / density))
+        mobile ? 40 : 75,
+        Math.max(mobile ? 12 : 18, Math.floor((width * height) / density)),
       )
     }
 
@@ -64,115 +65,108 @@ export default function AnimatedBackground() {
       alpha: Math.random() * 0.35 + 0.2,
     })
 
-    const initializeParticles = () => {
-      particles = Array.from(
-        { length: getParticleCount() },
-        createParticle
-      )
-    }
+    const drawFrame = () => {
+      ctx.clearRect(0, 0, width, height)
 
-    const resizeCanvas = () => {
-      width = window.innerWidth
-      height = window.innerHeight
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
-      connectionDistance = width < 768 ? 100 : 145
-
-      canvas.width = width * dpr
-      canvas.height = height * dpr
-
-      canvas.style.width = `${width}px`
-      canvas.style.height = `${height}px`
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-
-      initializeParticles()
-    }
-
-    const drawParticle = (particle: Particle) => {
-      ctx.beginPath()
-      ctx.arc(
-        particle.x,
-        particle.y,
-        particle.radius,
-        0,
-        Math.PI * 2
-      )
-
-      ctx.fillStyle = `rgba(${PARTICLE_COLOR}, ${particle.alpha})`
-      ctx.fill()
-    }
-
-    const drawConnections = () => {
+      // Connections
+      const maxSq = connectionDistance * connectionDistance
+      ctx.lineWidth = 0.65
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const a = particles[i]
           const b = particles[j]
-
           const dx = a.x - b.x
           const dy = a.y - b.y
-          const distanceSquared = dx * dx + dy * dy
+          const distSq = dx * dx + dy * dy
+          if (distSq > maxSq) continue
 
-          if (distanceSquared > connectionDistance ** 2) continue
-
-          const distance = Math.sqrt(distanceSquared)
-          const opacity = 0.13 * (
-            1 - distance / connectionDistance
-          )
-
+          const opacity = 0.13 * (1 - Math.sqrt(distSq) / connectionDistance)
           ctx.beginPath()
           ctx.moveTo(a.x, a.y)
           ctx.lineTo(b.x, b.y)
-
-          ctx.strokeStyle = `rgba(${PARTICLE_COLOR}, ${opacity})`
-          ctx.lineWidth = 0.65
+          ctx.strokeStyle = `rgba(${color}, ${opacity})`
           ctx.stroke()
         }
       }
+
+      // Dots
+      for (const p of particles) {
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(${color}, ${p.alpha})`
+        ctx.fill()
+      }
     }
 
-    const updateParticles = () => {
-      particles.forEach((particle) => {
-        const dx = mouse.x - particle.x
-        const dy = mouse.y - particle.y
-        const distance = Math.sqrt(dx * dx + dy * dy)
-
-        // Subtle mouse interaction
-        if (distance < mouse.radius && distance > 0) {
-          const force = (mouse.radius - distance) / mouse.radius
-
-          particle.x -= (dx / distance) * force * 0.35
-          particle.y -= (dy / distance) * force * 0.35
+    const update = () => {
+      for (const p of particles) {
+        // Gentle push away from the cursor
+        const dx = mouse.x - p.x
+        const dy = mouse.y - p.y
+        const distance = Math.hypot(dx, dy)
+        if (distance < MOUSE_RADIUS && distance > 0) {
+          const force = (MOUSE_RADIUS - distance) / MOUSE_RADIUS
+          p.x -= (dx / distance) * force * 0.35
+          p.y -= (dy / distance) * force * 0.35
         }
 
-        particle.x += particle.vx
-        particle.y += particle.vy
+        p.x += p.vx
+        p.y += p.vy
 
-        // Smooth edge wrapping
-        if (particle.x < -10) particle.x = width + 10
-        if (particle.x > width + 10) particle.x = -10
-
-        if (particle.y < -10) particle.y = height + 10
-        if (particle.y > height + 10) particle.y = -10
-      })
+        // Wrap around the edges
+        if (p.x < -10) p.x = width + 10
+        else if (p.x > width + 10) p.x = -10
+        if (p.y < -10) p.y = height + 10
+        else if (p.y > height + 10) p.y = -10
+      }
     }
 
-    const render = (timestamp: number) => {
-      if (!isVisible || prefersReducedMotion.matches) return
+    const tick = (timestamp: number) => {
+      const elapsed = timestamp - lastRender
+      const interval = renderInterval()
 
-      const elapsed = timestamp - lastRenderTime
+      if (elapsed >= interval) {
+        lastRender = timestamp - (elapsed % interval)
+        update()
+        drawFrame()
+      }
+      frame = requestAnimationFrame(tick)
+    }
 
-      if (elapsed >= renderInterval) {
-        lastRenderTime = timestamp - (elapsed % renderInterval)
+    const stop = () => cancelAnimationFrame(frame)
 
-        ctx.clearRect(0, 0, width, height)
+    const start = () => {
+      stop()
+      if (isVisible && !reducedMotion.matches) {
+        frame = requestAnimationFrame(tick)
+      }
+    }
 
-        updateParticles()
-        drawConnections()
+    const resize = () => {
+      const previousWidth = width
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
 
-        particles.forEach(drawParticle)
+      width = window.innerWidth
+      height = window.innerHeight
+      connectionDistance = width < 768 ? 100 : 145
+
+      canvas.width = width * dpr
+      canvas.height = height * dpr
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+      // Mobile browsers fire resize when the URL bar hides; only rebuild the
+      // particles when the width really changed so they don't jump.
+      if (width !== previousWidth || particles.length === 0) {
+        particles = Array.from({ length: particleCount() }, createParticle)
       }
 
-      animationFrame = requestAnimationFrame(render)
+      // Keep a still picture when animation is off
+      if (reducedMotion.matches) drawFrame()
+    }
+
+    const handleResize = () => {
+      window.clearTimeout(resizeTimer)
+      resizeTimer = window.setTimeout(resize, 120)
     }
 
     const handleMouseMove = (event: MouseEvent) => {
@@ -185,60 +179,48 @@ export default function AnimatedBackground() {
       mouse.y = -1000
     }
 
-    const handleVisibilityChange = () => {
+    const handleVisibility = () => {
       isVisible = !document.hidden
-
-      cancelAnimationFrame(animationFrame)
-
-      if (isVisible && !prefersReducedMotion.matches) {
-        animationFrame = requestAnimationFrame(render)
-      }
+      start()
     }
 
     const handleMotionChange = () => {
-      cancelAnimationFrame(animationFrame)
-
-      if (prefersReducedMotion.matches) {
-        ctx.clearRect(0, 0, width, height)
-      } else if (isVisible) {
-        animationFrame = requestAnimationFrame(render)
+      if (reducedMotion.matches) {
+        stop()
+        drawFrame()
+      } else {
+        start()
       }
     }
 
-    resizeCanvas()
-
-    if (!prefersReducedMotion.matches) {
-      animationFrame = requestAnimationFrame(render)
-    }
-
-    window.addEventListener("resize", resizeCanvas)
-    window.addEventListener("mousemove", handleMouseMove, {
-      passive: true,
+    // Follow the theme: re-read the accent colour when it changes
+    const themeObserver = new MutationObserver(() => {
+      color = readAccentRgb()
+      if (reducedMotion.matches) drawFrame()
     })
-    window.addEventListener("mouseleave", handleMouseLeave)
-    document.addEventListener(
-      "visibilitychange",
-      handleVisibilityChange
-    )
-    prefersReducedMotion.addEventListener(
-      "change",
-      handleMotionChange
-    )
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "class", "style"],
+    })
+
+    resize()
+    start()
+
+    window.addEventListener("resize", handleResize)
+    window.addEventListener("mousemove", handleMouseMove, { passive: true })
+    document.documentElement.addEventListener("mouseleave", handleMouseLeave)
+    document.addEventListener("visibilitychange", handleVisibility)
+    reducedMotion.addEventListener("change", handleMotionChange)
 
     return () => {
-      cancelAnimationFrame(animationFrame)
-
-      window.removeEventListener("resize", resizeCanvas)
+      stop()
+      window.clearTimeout(resizeTimer)
+      themeObserver.disconnect()
+      window.removeEventListener("resize", handleResize)
       window.removeEventListener("mousemove", handleMouseMove)
-      window.removeEventListener("mouseleave", handleMouseLeave)
-      document.removeEventListener(
-        "visibilitychange",
-        handleVisibilityChange
-      )
-      prefersReducedMotion.removeEventListener(
-        "change",
-        handleMotionChange
-      )
+      document.documentElement.removeEventListener("mouseleave", handleMouseLeave)
+      document.removeEventListener("visibilitychange", handleVisibility)
+      reducedMotion.removeEventListener("change", handleMotionChange)
     }
   }, [])
 
@@ -246,12 +228,7 @@ export default function AnimatedBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="
-        pointer-events-none fixed inset-0 -z-10
-        h-full w-full
-        opacity-50
-      "
-      style={{ contentVisibility: 'auto', willChange: 'transform' }}
+      className="pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-50"
     />
   )
 }

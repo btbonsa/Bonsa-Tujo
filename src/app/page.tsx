@@ -7,7 +7,6 @@ import Blog from "../components/blog"
 import Contacts from "../components/contact"
 import Footer from "../components/footer"
 import AnimatedBackground from "../components/animated-background"
-import BackToTop from "../components/back-to-top"
 
 export default function Home() {
   return (
@@ -21,7 +20,6 @@ export default function Home() {
       <Blog />
       <Contacts />
       <Footer />
-      <BackToTop />
     </div>
   )
 }
