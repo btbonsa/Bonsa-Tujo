@@ -10,7 +10,7 @@ const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT
 
 // text-base on mobile avoids iOS Safari zooming in on focus; smaller from sm up.
 const FIELD =
-  "mt-1.5 w-full rounded-xl border border-foreground-200 bg-background px-3.5 py-2.5 text-[13px] text-foreground outline-none transition placeholder:text-foreground-500 hover:border-accent/40 focus:border-accent focus:ring-2 focus:ring-accent/20 sm:text-sm"
+  "mt-1.5 w-full rounded-xl border border-foreground-200 bg-background px-3.5 py-2.5 text-[13px] text-foreground outline-none transition placeholder:text-foreground-500 hover:border-accent/40 sm:text-sm"
 
 const LABEL = "block text-xs font-semibold text-foreground-300"
 
