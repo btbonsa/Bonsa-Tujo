@@ -70,7 +70,7 @@ export default function Navbar() {
     >
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex max-w-6xl items-center justify-between border-b border-foreground-200/70 bg-background/80 px-5 py-3 backdrop-blur-md sm:px-8"
+        className="mx-auto flex max-w-6xl items-center justify-between bg-background/80 px-5 py-3 backdrop-blur-md sm:px-8"
       >
         <Link
           href={isServicesPage ? "/service#top" : "/#home"}
@@ -119,7 +119,7 @@ export default function Navbar() {
       {/* Mobile menu */}
       <div
         id="mobile-navigation"
-        className={`mx-auto max-w-6xl border-b border-foreground-200/70 bg-background/95 p-3 shadow-lg shadow-foreground/10 backdrop-blur-md xl:hidden${
+        className={`mx-auto max-w-6xl bg-background/95 p-3 shadow-lg shadow-foreground/10 backdrop-blur-md xl:hidden${
           mobileMenuOpen ? "" : " hidden"
         }`}
       >
