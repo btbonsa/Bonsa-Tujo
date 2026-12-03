@@ -1,4 +1,3 @@
-
 "use client"
 
 import {
@@ -40,6 +39,7 @@ export function ScrollProgress() {
     const update = () => {
       const root = document.documentElement
       const max = root.scrollHeight - root.clientHeight
+
       setProgress(max > 0 ? root.scrollTop / max : 0)
     }
 
@@ -49,7 +49,11 @@ export function ScrollProgress() {
     }
 
     update()
-    window.addEventListener("scroll", onScroll, { passive: true })
+
+    window.addEventListener("scroll", onScroll, {
+      passive: true,
+    })
+
     window.addEventListener("resize", onScroll)
 
     return () => {
@@ -63,7 +67,9 @@ export function ScrollProgress() {
     <div
       aria-hidden="true"
       className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-accent"
-      style={{ transform: `scaleX(${progress})` }}
+      style={{
+        transform: `scaleX(${progress})`,
+      }}
     />
   )
 }
@@ -88,6 +94,7 @@ export function Reveal({
 
   useEffect(() => {
     const element = ref.current
+
     if (!element) return
 
     const observer = new IntersectionObserver(
@@ -97,17 +104,23 @@ export function Reveal({
           observer.disconnect()
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px",
+      },
     )
 
     observer.observe(element)
+
     return () => observer.disconnect()
   }, [])
 
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{
+        transitionDelay: `${delay}ms`,
+      }}
       className={`transition duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
         visible
           ? "translate-y-0 opacity-100"
@@ -201,119 +214,96 @@ function ServiceCard({
   service: Service
   index: number
 }) {
-  const { icon: Icon, title, description, features, tags } = service
+  const {
+    icon: Icon,
+    title,
+    description,
+    features,
+    tags,
+  } = service
+
   const cardRef = useRef<HTMLElement>(null)
 
   const handleMove = (event: MouseEvent<HTMLElement>) => {
     const card = cardRef.current
+
     if (!card) return
 
     const rect = card.getBoundingClientRect()
 
-    card.style.setProperty("--mx", `${event.clientX - rect.left}px`)
-    card.style.setProperty("--my", `${event.clientY - rect.top}px`)
+    card.style.setProperty(
+      "--mx",
+      `${event.clientX - rect.left}px`,
+    )
+
+    card.style.setProperty(
+      "--my",
+      `${event.clientY - rect.top}px`,
+    )
   }
 
   return (
-    <Reveal delay={(index % 2) * 100} className="h-full">
+    <Reveal
+      delay={(index % 2) * 100}
+      className="h-full"
+    >
       <article
         ref={cardRef}
         onMouseMove={handleMove}
-        className="
-          group relative flex h-full flex-col overflow-hidden
-          rounded-2xl border border-[#a84423]
-          bg-[#a84423] p-6 text-white
-          shadow-sm shadow-[#7b321c]/10 transition-all duration-300
-          hover:-translate-y-1
-          hover:border-[#8f351b]
-          hover:shadow-xl hover:shadow-[#7b321c]/20
-          sm:p-7
-        "
+        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#a84423] bg-[#a84423] p-5 text-white shadow-sm shadow-[#7b321c]/10 transition duration-300 hover:-translate-y-1 hover:border-[#8f351b] hover:shadow-xl hover:shadow-[#7b321c]/20 sm:p-6"
       >
         {/* Mouse-follow glow */}
         <div
           aria-hidden="true"
-          className="
-            pointer-events-none absolute inset-0
-            opacity-0 transition-opacity duration-300
-            group-hover:opacity-100
-          "
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{
             background:
-              "radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 12%), transparent 75%)",
+              "radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 10%), transparent 75%)",
           }}
         />
 
         {/* Top section */}
         <div className="relative flex items-start justify-between">
-          <span
-            className="
-              flex h-14 w-14 items-center justify-center
-              rounded-2xl border border-white/25
-              bg-white/10 text-white
-              transition-all duration-300
-              group-hover:scale-110 group-hover:rotate-3 group-hover:bg-white/20
-            "
-          >
-            <Icon size={26} strokeWidth={1.8} aria-hidden="true" />
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white transition duration-300 group-hover:scale-105 group-hover:bg-white/15">
+            <Icon
+              size={21}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
           </span>
 
           <span
             aria-hidden="true"
-            className="
-              text-2xl font-light tabular-nums sm:text-3xl
-              text-white/55
-              transition-colors duration-300
-              group-hover:text-white
-            "
+            className="text-xl font-light tabular-nums text-white/50 transition duration-300 group-hover:text-white sm:text-2xl"
           >
             {String(index + 1).padStart(2, "0")}
           </span>
         </div>
 
         {/* Content */}
-        <h3
-          className="
-            relative mt-6 text-lg font-bold
-            leading-snug tracking-tight
-            text-white sm:text-xl
-          "
-        >
+        <h3 className="relative mt-5 text-base font-bold leading-snug tracking-tight text-white sm:text-lg">
           {title}
         </h3>
 
-        <p
-          className="
-            relative mt-3 text-sm leading-7
-            text-white/85
-            sm:text-base sm:leading-8
-          "
-        >
+        <p className="relative mt-2.5 text-[13px] leading-6 text-white/85">
           {description}
         </p>
 
         {/* Features */}
-        <ul className="relative mt-6 space-y-3">
+        <ul className="relative mt-5 space-y-2.5">
           {features.map((feature) => (
             <li
               key={feature}
-              className="
-                flex items-start gap-3
-                text-xs font-medium leading-5
-                text-white
-                transition-transform duration-300
-                hover:translate-x-1
-                sm:text-sm sm:leading-6
-              "
+              className="flex items-start gap-2.5 text-xs leading-5 text-white"
             >
               <span
-                className="
-                  mt-0.5 flex h-5 w-5 shrink-0
-                  items-center justify-center
-                  rounded-full bg-white/15 text-white
-                "
+                aria-hidden="true"
+                className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-white/15"
               >
-                <Check size={12} strokeWidth={3} aria-hidden="true" />
+                <Check
+                  size={11}
+                  strokeWidth={3}
+                />
               </span>
 
               {feature}
@@ -323,21 +313,13 @@ function ServiceCard({
 
         {/* Technology tags */}
         <ul
-          className="relative mt-auto flex flex-wrap gap-2 pt-7"
+          className="relative mt-auto flex flex-wrap gap-1.5 pt-6"
           aria-label={`${title} technologies`}
         >
           {tags.map((tag) => (
             <li
               key={tag}
-              className="
-                rounded-full border border-white/30
-                bg-white/10 px-3 py-1.5
-                text-xs font-medium text-white
-                transition-all duration-300
-                hover:border-white/60
-                hover:bg-white/20 hover:text-white
-                sm:text-sm
-              "
+              className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[10px] font-medium text-white"
             >
               {tag}
             </li>
@@ -350,7 +332,7 @@ function ServiceCard({
 
 export function ServicesGrid() {
   return (
-    <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
       {SERVICES.map((service, index) => (
         <ServiceCard
           key={service.title}
@@ -397,23 +379,59 @@ const STEPS: Step[] = [
 
 export function ProcessTimeline() {
   return (
-    <ol className="grid gap-0 md:grid-cols-4">
-      {STEPS.map(({ icon: Icon, title, text }, index) => (
-        <li key={title} className="border-t border-white/20 md:border-t-0 md:border-l md:first:border-l-0">
-          <Reveal delay={index * 100} className="h-full">
-            <div className="group h-full py-6 transition-transform duration-300 hover:-translate-y-1 md:px-5 md:py-2 md:first:pl-0">
-              <div className="flex items-center justify-between">
-                <span className="font-serif text-3xl italic text-[#e18a60] sm:text-4xl">
-                  0{index + 1}
-                </span>
-                <Icon size={20} strokeWidth={1.7} className="text-white/55 transition-colors group-hover:text-[#e18a60]" aria-hidden="true" />
+    <ol className="relative grid gap-5 md:grid-cols-4 md:gap-0">
+      {/* Connecting line */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-[#e18a60]/0 via-[#e18a60]/40 to-[#e18a60]/0 md:block"
+      />
+
+      {STEPS.map(
+        ({ icon: Icon, title, text }, index) => (
+          <li
+            key={title}
+            className="relative md:px-5 md:first:pl-0 md:last:pr-0"
+          >
+            <Reveal
+              delay={index * 100}
+              className="h-full"
+            >
+              <div className="group relative flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#e18a60]/40 hover:bg-white/[0.06]">
+                {/* Step number and icon */}
+                <div className="flex items-center justify-between">
+                  <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#e18a60]/30 bg-[#292521] font-serif text-sm italic text-[#e18a60]">
+                    {index + 1}
+                  </span>
+
+                  <Icon
+                    size={18}
+                    strokeWidth={1.7}
+                    aria-hidden="true"
+                    className="text-white/45 transition duration-300 group-hover:text-[#e18a60]"
+                  />
+                </div>
+
+                {/* Content */}
+                <h3 className="mt-5 font-serif text-lg leading-snug text-white sm:text-xl">
+                  {title}
+                </h3>
+
+                <p className="mt-2.5 text-xs leading-6 text-white/65 sm:text-[13px] sm:leading-6">
+                  {text}
+                </p>
+
+                {/* Bottom accent line */}
+                <div
+                  aria-hidden="true"
+                  className="mt-auto pt-5"
+                >
+                  <div className="h-px w-full bg-gradient-to-r from-[#e18a60]/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                </div>
               </div>
-              <h3 className="mt-8 font-serif text-xl text-white sm:text-2xl">{title}</h3>
-              <p className="mt-3 text-xs leading-6 text-white/65 sm:text-sm sm:leading-7">{text}</p>
-            </div>
-          </Reveal>
-        </li>
-      ))}
+            </Reveal>
+          </li>
+        ),
+      )}
     </ol>
   )
 }
@@ -425,105 +443,50 @@ export function ProcessTimeline() {
 export function CtaCard() {
   return (
     <Reveal className="mx-auto max-w-4xl">
-      <div
-        className="
-          relative overflow-hidden rounded-3xl
-          border border-accent/20
-          bg-background
-          px-6 py-12 text-center
-          shadow-xl shadow-accent/5
-          sm:px-12 sm:py-12
-        "
-      >
+      <div className="relative overflow-hidden rounded-3xl border border-accent/20 bg-background px-6 py-10 text-center shadow-xl shadow-accent/5 sm:px-10 sm:py-12">
         {/* Decorative gradients */}
         <div
           aria-hidden="true"
-          className="
-            pointer-events-none absolute -left-20 -top-20
-            h-72 w-72 rounded-full
-            bg-accent/10 blur-3xl
-          "
+          className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-accent/10 blur-3xl"
         />
 
         <div
           aria-hidden="true"
-          className="
-            pointer-events-none absolute -bottom-24 -right-16
-            h-80 w-80 rounded-full
-            bg-accent/10 blur-3xl
-          "
+          className="pointer-events-none absolute -bottom-20 -right-16 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
         />
 
         <div className="relative">
-          <p
-            className="
-              text-sm font-bold uppercase
-              tracking-[0.18em] text-accent
-            "
-          >
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
             Let&apos;s work together
           </p>
 
-          <h2
-            className="
-              mx-auto mt-4 max-w-2xl
-              text-2xl font-bold leading-tight
-              tracking-tight text-foreground
-              sm:text-3xl lg:text-4xl
-            "
-          >
+          <h2 className="mx-auto mt-4 max-w-2xl text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-4xl">
             Have an idea? Let&apos;s build it.
           </h2>
 
-          <p
-            className="
-              mx-auto mt-5 max-w-xl
-              text-sm leading-6
-              text-foreground-400
-              sm:text-base sm:leading-7
-            "
-          >
-            Tell me what you have in mind. I&apos;ll get back to you with a
-            plan, a timeline, and honest advice on the best way to bring
-            it to life.
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-foreground-400 sm:text-[15px] sm:leading-7">
+            Tell me what you have in mind. I&apos;ll get back to
+            you with a plan, a timeline, and honest advice on
+            the best way to bring it to life.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/#contacts"
-              className={`
-                group inline-flex min-h-12 items-center gap-2
-                rounded-full bg-accent px-7
-                text-sm font-semibold text-white
-                shadow-lg shadow-accent/20
-                transition-all duration-300
-                hover:-translate-y-0.5
-                hover:bg-accent/90 hover:shadow-accent/30
-                ${FOCUS_RING}
-              `}
+              className={`group inline-flex h-10 items-center gap-2 rounded-full bg-accent px-6 text-xs font-semibold text-white shadow-lg shadow-accent/20 transition duration-300 hover:-translate-y-0.5 hover:bg-accent/90 sm:text-sm ${FOCUS_RING}`}
             >
               Start a project
 
               <ArrowRight
-                size={16}
+                size={15}
                 aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-1"
+                className="transition-transform duration-300 group-hover:translate-x-0.5"
               />
             </Link>
 
             <Link
               href="/#projects"
-              className={`
-                inline-flex min-h-12 items-center
-                rounded-full border border-foreground-200
-                bg-background px-7
-                text-sm font-semibold text-foreground
-                transition-all duration-300
-                hover:-translate-y-0.5
-                hover:border-accent/50
-                hover:bg-accent/5 hover:text-accent
-                ${FOCUS_RING}
-              `}
+              className={`inline-flex h-10 items-center rounded-full border border-foreground-200 bg-background px-6 text-xs font-semibold text-foreground transition duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-accent/5 hover:text-accent sm:text-sm ${FOCUS_RING}`}
             >
               View my work
             </Link>

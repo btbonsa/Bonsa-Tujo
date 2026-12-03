@@ -1,23 +1,19 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { portfolio } from "../data/portfolio"
 import { iconMap } from "../data/icons"
 
 export default function Footer() {
   const PhoneIcon = iconMap[portfolio.icons.phone]
   const phone = portfolio.links.phone
-  const [year, setYear] = useState<number | null>(null)
-
-  useEffect(() => {
-    setYear(new Date().getFullYear())
-  }, [])
+  const [year] = useState(() => new Date().getFullYear())
 
   return (
     <footer className="border-t border-foreground-200 bg-background px-5 py-6 sm:px-8">
       <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
         <p className="order-2 text-xs text-foreground-400 sm:order-1">
-          © {year ?? "…"} Bonsa Tujo. All rights reserved.
+          © {year} Bonsa Tujo. All rights reserved.
         </p>
 
         {phone && PhoneIcon && (
