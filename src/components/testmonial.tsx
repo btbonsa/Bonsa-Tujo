@@ -35,7 +35,7 @@ export default function Testimonial() {
     <section
       id="testimonial"
       aria-labelledby="testimonial-heading"
-      className="relative scroll-mt-24 overflow-hidden bg-background px-5 py-12 sm:px-8 sm:py-16"
+      className="relative scroll-mt-24 overflow-hidden bg-background px-4 py-12 sm:px-8 sm:py-16"
     >
       {/* Ambient top divider & soft radial glow */}
       <div
@@ -65,7 +65,7 @@ export default function Testimonial() {
             className={
               publishedTestimonials.length === 1
                 ? "mx-auto max-w-xl"
-                : "grid gap-6 pt-3 md:grid-cols-2"
+                : "grid gap-x-6 gap-y-8 pt-4 sm:gap-y-7 md:grid-cols-2"
             }
           >
             {publishedTestimonials.map((testimonial, index) => {
@@ -80,7 +80,7 @@ export default function Testimonial() {
               return (
                 <figure
                   key={`${name}-${company ?? index}-${index}`}
-                  className="group relative flex h-full flex-col justify-between rounded-2xl border border-foreground/[0.08] bg-gradient-to-b from-foreground/[0.02] to-transparent p-5 pt-7 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/25 hover:shadow-lg hover:shadow-black/15 sm:p-6 sm:pt-8 motion-safe:animate-fade-up"
+                  className="group relative flex h-full flex-col justify-between rounded-2xl border border-foreground/[0.08] bg-gradient-to-b from-foreground/[0.02] to-transparent p-4 pt-7 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/25 hover:shadow-lg hover:shadow-black/15 sm:p-6 sm:pt-8 motion-safe:animate-fade-up"
                   style={{
                     animationDelay: `${Math.min(index, 5) * 60}ms`,
                   }}
@@ -98,26 +98,26 @@ export default function Testimonial() {
                   />
 
                   {/* Floating Avatar overlapping the top-left border */}
-                  <div className="absolute -top-5 left-5 z-10 flex items-center gap-2.5 sm:left-6">
-                    <div className="relative h-11 w-11 overflow-hidden rounded-xl border border-foreground/[0.1] bg-background shadow-md ring-2 ring-background transition-all duration-300 group-hover:border-accent/35 sm:h-12 sm:w-12">
+                  <div className="absolute -top-5 left-4 z-10 flex max-w-[calc(100%-4.25rem)] items-center gap-2 sm:left-6 sm:gap-2.5">
+                    <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-foreground/[0.1] bg-background shadow-md ring-2 ring-background transition-all duration-300 group-hover:border-accent/35 sm:h-12 sm:w-12">
                       {testimonial.avatar ? (
                         <Image
                           src={testimonial.avatar}
                           alt={`${name} portrait`}
                           fill
-                          sizes="48px"
+                          sizes="(max-width: 639px) 40px, 48px"
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : (
-                        <span className="flex h-full w-full items-center justify-center bg-accent/10 text-xs font-bold tracking-wider text-accent">
+                        <span className="flex h-full w-full items-center justify-center bg-accent/10 text-[11px] font-bold tracking-wider text-accent sm:text-xs">
                           {initials}
                         </span>
                       )}
                     </div>
 
                     {project ? (
-                      <span className="mt-4 inline-flex items-center rounded-full border border-foreground/[0.08] bg-background/80 px-2.5 py-0.5 text-[10px] font-medium text-foreground-400 backdrop-blur-sm">
-                        {project}
+                      <span className="mt-3.5 inline-flex min-w-0 truncate items-center rounded-full border border-foreground/[0.08] bg-background/90 px-2 py-0.5 text-[9.5px] font-medium text-foreground-400 backdrop-blur-sm sm:mt-4 sm:px-2.5 sm:text-[10px]">
+                        <span className="truncate">{project}</span>
                       </span>
                     ) : null}
                   </div>
@@ -126,22 +126,22 @@ export default function Testimonial() {
                   <div className="mb-3 flex items-center justify-end">
                     <span
                       aria-hidden="true"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-accent/10 bg-accent/[0.06] text-accent/75 transition-transform duration-300 group-hover:scale-105 group-hover:border-accent/25 group-hover:text-accent"
+                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-accent/10 bg-accent/[0.06] text-accent/75 transition-transform duration-300 group-hover:scale-105 group-hover:border-accent/25 group-hover:text-accent sm:h-8 sm:w-8"
                     >
-                      <Quote size={14} strokeWidth={1.8} />
+                      <Quote size={13} strokeWidth={1.8} />
                     </span>
                   </div>
 
                   {/* Testimonial Quote */}
-                  <blockquote className="relative flex-1 text-[13.5px] leading-[1.7] text-foreground-300">
+                  <blockquote className="relative flex-1 text-[13px] leading-[1.65] text-foreground-300 sm:text-[13.5px] sm:leading-[1.7]">
                     <p>&ldquo;{testimonial.quote.trim()}&rdquo;</p>
                   </blockquote>
 
                   {/* Author Footer */}
-                  <figcaption className="relative mt-5 flex items-center justify-between gap-3 border-t border-foreground/[0.06] pt-3.5">
+                  <figcaption className="relative mt-4 flex items-center justify-between gap-2.5 border-t border-foreground/[0.06] pt-3 sm:mt-5 sm:gap-3 sm:pt-3.5">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="truncate text-[13.5px] font-semibold tracking-tight text-foreground">
+                        <span className="truncate text-[13px] font-semibold tracking-tight text-foreground sm:text-[13.5px]">
                           {name}
                         </span>
                         <BadgeCheck
@@ -152,7 +152,7 @@ export default function Testimonial() {
                       </div>
 
                       {subtitle ? (
-                        <p className="mt-0.5 truncate text-[11.5px] text-foreground-400">
+                        <p className="mt-0.5 line-clamp-1 text-[11px] text-foreground-400 sm:text-[11.5px]">
                           {subtitle}
                         </p>
                       ) : null}
@@ -164,14 +164,14 @@ export default function Testimonial() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`View ${name}'s profile or project`}
-                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-foreground/[0.09] bg-background/70 text-foreground-400 transition-all duration-300 hover:border-accent/35 hover:bg-accent/10 hover:text-accent ${FOCUS_RING}`}
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-foreground/[0.09] bg-background/70 text-foreground-400 transition-all duration-300 hover:border-accent/35 hover:bg-accent/10 hover:text-accent sm:h-7 sm:w-7 ${FOCUS_RING}`}
                       >
                         <ArrowUpRight size={13} />
                       </a>
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-foreground/[0.07] text-foreground-400/60 transition-all duration-300 group-hover:border-accent/25 group-hover:text-accent"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-foreground/[0.07] text-foreground-400/60 transition-all duration-300 group-hover:border-accent/25 group-hover:text-accent sm:h-7 sm:w-7"
                       >
                         <ArrowUpRight size={12} />
                       </span>
@@ -182,7 +182,7 @@ export default function Testimonial() {
             })}
           </div>
         ) : (
-          <div className="relative mx-auto max-w-lg overflow-hidden rounded-2xl border border-dashed border-foreground/[0.1] bg-gradient-to-b from-foreground/[0.015] to-transparent px-6 py-12 text-center">
+          <div className="relative mx-auto max-w-lg overflow-hidden rounded-2xl border border-dashed border-foreground/[0.1] bg-gradient-to-b from-foreground/[0.015] to-transparent px-5 py-10 text-center sm:px-6 sm:py-12">
             <div className="relative mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-accent/15 bg-accent/[0.08] text-accent">
               <Quote size={18} aria-hidden="true" />
             </div>
