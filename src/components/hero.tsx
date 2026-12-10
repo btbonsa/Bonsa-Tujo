@@ -1,8 +1,17 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Send, Download, ArrowUpRight, ArrowDown, MapPin } from "lucide-react"
+import {
+  Send,
+  Download,
+  Eye,
+  X,
+  ArrowUpRight,
+  ArrowDown,
+  MapPin,
+} from "lucide-react"
 import { portfolio } from "../data/portfolio"
 import { iconMap } from "../data/icons"
 
@@ -11,6 +20,7 @@ import TypingAnimation from "./typing-animation"
 
 const NAME = "Bonsa Tujo"
 const LOCATION = "Holeta, Ethiopia"
+const CV_URL = "/Bonsa%20Tujo.pdf"
 const TITLES = [
   "Full-Stack Developer",
   "Web & Mobile App Builder",
@@ -18,12 +28,13 @@ const TITLES = [
   "Digital Problem Solver",
 ]
 const CORE_SKILLS = [
-  "Next.js / React",
+  "Next.js / TypeScript",
   "React Native / Expo",
   "Node.js / Express",
   "FastAPI / Python",
   "MySQL / Redis",
-  "AI Integration",
+  "LLM & RAG / QLoRA",
+  "Docker / CI-CD",
 ]
 const ABOUT = [
   "I’m a fullstack developer who turns real-world problems into digital products people enjoy using. From websites to mobile and system apps, I build and maintain solutions that save you time, cut down manual work, and feel simple from the first click. Every product I deliver is designed to be clear, reliable, and easy for your users to love.",
@@ -54,6 +65,17 @@ const DOT_GRID_STYLE = {
 } as const
 
 export default function Hero() {
+  const [isCvOpen, setIsCvOpen] = useState(false)
+
+  useEffect(() => {
+    if (!isCvOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsCvOpen(false)
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [isCvOpen])
+
   const socials = Object.entries(portfolio.links).flatMap(([key, href]) => {
     if (key === "email" || key === "phone" || !href) return []
     const Icon = iconMap[portfolio.icons[key as keyof typeof portfolio.icons]]
@@ -149,19 +171,19 @@ export default function Hero() {
               </p>
             </div>
 
-            <a
-              href="/Bonsa%20Tujo.pdf"
-              download
-              aria-label="Download Bonsa Tujo CV"
+            <button
+              type="button"
+              onClick={() => setIsCvOpen(true)}
+              aria-label="View or download Bonsa Tujo CV"
               className={`${SECONDARY_BUTTON} shrink-0`}
             >
-              <Download
+              <Eye
                 size={14}
                 aria-hidden="true"
-                className="text-accent transition-transform duration-300 group-hover:translate-y-0.5"
+                className="text-accent transition-transform duration-300 group-hover:scale-105"
               />
               <span>CV</span>
-            </a>
+            </button>
           </div>
         </header>
 
@@ -285,6 +307,61 @@ export default function Hero() {
           </div>
         </div>
       </div>
+
+      {/* CV Preview Modal */}
+      {isCvOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${NAME} CV preview`}
+          onClick={() => setIsCvOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-foreground/[0.12] bg-background shadow-2xl"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-foreground/[0.08] px-4 py-3 sm:px-5">
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-semibold text-foreground">
+                  {NAME} — Curriculum Vitae
+                </h2>
+                <p className="text-xs text-foreground-400">
+                  Preview before downloading
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <a
+                  href={CV_URL}
+                  download
+                  className={PRIMARY_BUTTON}
+                >
+                  <Download size={13} aria-hidden="true" />
+                  <span>Download CV</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => setIsCvOpen(false)}
+                  aria-label="Close CV preview"
+                  className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-foreground/[0.09] bg-foreground/[0.02] text-foreground-400 transition-colors hover:border-accent/35 hover:bg-accent/[0.06] hover:text-accent ${FOCUS_RING}`}
+                >
+                  <X size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex-1 bg-foreground/[0.02]">
+              <iframe
+                src={`${CV_URL}#view=FitH`}
+                title={`${NAME} CV`}
+                className="h-full w-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Subtle bottom scroll cue */}
       <div className="pointer-events-none absolute inset-x-0 bottom-5 hidden justify-center md:flex">
