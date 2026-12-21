@@ -50,7 +50,7 @@ export const projects: Project[] = [
     title: "Walin Saccos Website",
     description:
       "A responsive marketing website for Walin Saccos Ltd, presenting savings plans, loan services, membership benefits, and financial opportunities.",
-    demo: "https://waliin-saccos-web.vercel.app/",
+    demo: "https://www.walinsaccos.com/",
     cover:
       "https://res.cloudinary.com/dzqma6sfk/image/upload/v1792778101/walin-sacco-web_ov4yaw.png",
     repo: "https://github.com/btbonsa/walin-saccos.git",
